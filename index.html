@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Succès Business — Technologie Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --loader-bg: #000000;
+    --rouge-glow-3d: rgba(227, 6, 19, 0.4);
+    --noir: #000000;
+    --blanc: #FFFFFF;
+    --rouge: #E30613;
+    --rouge-dark: #B5040F;
+    --rouge-glow: rgba(227,6,19,0.18);
+    --gris-1: #0A0A0A;
+    --gris-2: #111111;
+    --gris-3: #1A1A1A;
+    --gris-4: #242424;
+    --gris-5: #333333;
+    --gris-text: #888888;
+    --gris-light: #CCCCCC;
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-hover: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--gris-1); }
+  ::-webkit-scrollbar-thumb { background: var(--rouge); border-radius: 2px; }
+
+  /* ─── HEADER ─────────────────────────────────── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 68px;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 0.5px solid var(--glass-border);
+    transition: all 0.3s ease;
+  }
+
+  .logo-wrap {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--rouge);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; color: white; letter-spacing: 0;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px;
+    color: var(--blanc); line-height: 1;
+  }
+  .logo-text span { color: var(--rouge); }
+
+  .search-wrap {
+    flex: 1; max-width: 480px; margin: 0 2rem;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%; padding: 10px 16px 10px 42px;
+    background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 100px;
+    color: var(--blanc); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; outline: none;
+    transition: all 0.3s;
+  }
+  .search-wrap input::placeholder { color: var(--gris-text); }
+  .search-wrap input:focus {
+    border-color: var(--rouge);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 0 3px var(--rouge-glow);
+  }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; color: var(--gris-text);
+    pointer-events: none;
+  }
+
+  .header-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+
+  .cart-btn {
+    position: relative; background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 100px; padding: 8px 16px;
+    color: var(--blanc); cursor: pointer; display: flex;
+    align-items: center; gap: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .cart-btn:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.16); }
+  .cart-count {
+    background: var(--rouge); color: white;
+    border-radius: 100px; font-size: 11px;
+    font-weight: 600; min-width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5px;
+  }
+
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 8px; margin-left: 4px;
+  }
+  .burger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--blanc);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ─── PRELOADER ─────────────────────────────── */
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--loader-bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease-out, visibility 0.8s;
+  }
+  #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ─── MOBILE MENU ─────────────────────────────── */
+  .mobile-menu {
+    position: fixed; top: 68px; left: 0; right: 0; z-index: 999;
+    background: rgba(0,0,0,0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 0.5px solid var(--glass-border);
+    transform: translateY(-110%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 1.5rem 2rem;
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu nav a {
+    display: block; padding: 14px 0;
+    border-bottom: 0.5px solid var(--glass-border);
+    color: var(--blanc); text-decoration: none;
+    font-size: 18px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .mobile-menu nav a:hover, .mobile-menu nav a.active { color: var(--rouge); }
+  .mobile-menu nav a:last-child { border-bottom: none; }
+
+  /* ─── DESKTOP NAV ─────────────────────────────── */
+  .desktop-nav {
+    display: flex; align-items: center; gap: 0;
+  }
+  .desktop-nav a {
+    color: var(--gris-light); text-decoration: none;
+    font-size: 14px; font-weight: 400;
+    padding: 8px 16px; border-radius: 8px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .desktop-nav a:hover { color: var(--blanc); }
+  .desktop-nav a.active { color: var(--blanc); }
+
+  /* ─── HERO ────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    text-align: center; padding: 120px 2rem 80px;
+    position: relative; overflow: hidden;
+    background: #000;
+  }
+
+  .hero-3d-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* pointer-events: none retiré du wrapper — géré individuellement sur le canvas */
+  }
+
+  #iphone-canvas {
+    display: block;
+    /* Les dimensions sont gérées par resizeCanvas() en JS */
+    /* max-width retiré — il interférait avec la mesure clientWidth */
+    pointer-events: none; /* le canvas lui-même bloque pas les clics */
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(227,6,19,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(227,6,19,0.06) 0%, transparent 60%);
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--glass-bg); border: 0.5px solid var(--glass-border);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 12px; color: var(--gris-light);
+    margin-bottom: 2rem;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rouge); animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 120px);
+    line-height: 0.95; 
+    letter-spacing: 2px;
+    color: var(--blanc); margin-bottom: 0.5rem;
+    animation: fadeSlideUp 0.8s 0.1s ease both;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  }
+  .hero h1 .accent { color: var(--rouge); }
+
+  /* Hotspots Interactifs */
+  .hotspot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--rouge);
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 0 20px var(--rouge-glow-3d);
+    display: none; /* Affiché via JS à des frames spécifiques */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .hotspot:hover { transform: scale(1.3); }
+
+  .hero-sub {
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--gris-text); font-weight: 300;
+    max-width: 560px; margin: 0 auto 2.5rem;
+    animation: fadeSlideUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    animation: fadeSlideUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--rouge); color: white;
+    border: none; border-radius: 100px;
+    padding: 14px 32px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all 0.25s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--rouge-dark); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(227,6,19,0.35); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: var(--glass-bg); color: var(--blanc);
+    border: 0.5px solid var(--glass-border); border-radius: 100px;
+    padding: 14px 32px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: all 0.25s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--gris-text); font-size: 12px;
+    animation: fadeSlideUp 1s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px; background: linear-gradient(to bottom, var(--rouge), transparent);
+    animation: scrollLine 2s infinite;
+  }
+  @keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── STATS BAR ───────────────────────────────── */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 0.5px solid var(--glass-border);
+    border-bottom: 0.5px solid var(--glass-border);
+  }
+  .stat-item {
+    padding: 2rem;
+    border-right: 0.5px solid var(--glass-border);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; letter-spacing: 2px;
+    color: var(--blanc); line-height: 1;
+  }
+  .stat-num span { color: var(--rouge); }
+  .stat-label { font-size: 13px; color: var(--gris-text); margin-top: 4px; }
+
+  /* ─── SECTION COMMON ──────────────────────────── */
+  section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
+  .section-full { max-width: none; padding: 5rem 0; }
+  .section-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .section-tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--rouge); font-weight: 500; margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: 2px; line-height: 1;
+    color: var(--blanc);
+  }
+
+  /* ─── CATEGORIES ──────────────────────────────── */
+  .categories-bar {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 3rem;
+    align-items: center;
+    justify-content: flex-start;
+  
+  }
+  .cat-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 16px; border-radius: 12px;
+    background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    color: var(--gris-light); font-family: 'DM Sans', sans-serif;
+    font-size: 11px; cursor: pointer;
+    transition: all 0.3s ease; white-space: nowrap;
+    min-width: 80px; text-align: center;
+  }
+  .cat-icon { font-size: 20px; }
+  .cat-btn:hover {
+    background: var(--glass-hover);
+    color: var(--blanc);
+    border-color: rgba(255,255,255,0.16);
+    transform: translateY(-2px);
+  }
+  .cat-btn.active {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: white;
+    box-shadow: 0 0 0 3px var(--rouge-glow);
+  }
+
+  /* ─── BENTO GRID PRODUCTS ─────────────────────── */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--glass-border);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .product-card {
+    background: var(--gris-1);
+    padding: 0; position: relative;
+    display: flex; flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid transparent;
+  }
+  .product-card:hover { 
+    z-index: 10;
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 
+      0 0 0 1px rgba(227, 6, 19, 0.2),
+      0 0 20px rgba(227, 6, 19, 0.05);
+    border-color: rgba(227, 6, 19, 0.4);
+  }
+  .product-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(227,6,19,0.08) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-card.featured {
+    grid-column: span 2;
+  }
+
+  .product-img-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 2.5rem 2rem 1rem; min-height: 200px;
+    position: relative; overflow: hidden;
+  }
+  .product-img-wrap img {
+    max-width: 100%; max-height: 180px; object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.05) translateY(-4px); }
+
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--rouge); color: white;
+    border-radius: 6px; padding: 3px 9px;
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .product-badge.new { background: #00C26F; }
+  .product-badge.hot { background: #FF6B00; }
+
+  .product-info {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 0.5px solid var(--glass-border);
+  }
+  .product-cat { font-size: 11px; letter-spacing: 2px; color: var(--rouge); text-transform: uppercase; margin-bottom: 4px; }
+  .product-name { font-size: 17px; font-weight: 500; color: var(--blanc); margin-bottom: 2px; }
+  .product-variant { font-size: 13px; color: var(--gris-text); margin-bottom: 1rem; }
+
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 1px; color: var(--blanc);
+  }
+  .product-price small { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gris-text); margin-left: 4px; }
+
+  .add-cart-btn {
+    background: var(--rouge); color: white; border: none;
+    border-radius: 100px; padding: 9px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.3s;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap; width: 100%; justify-content: center;
+  }
+  .add-cart-btn:hover { 
+    background: var(--rouge-dark); 
+    box-shadow: 0 8px 20px rgba(227, 6, 19, 0.4);
+  }
+
+  /* ─── CART SIDEBAR ────────────────────────────── */
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 1100;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 1101;
+    width: min(420px, 100vw);
+    background: var(--gris-1);
+    border-left: 0.5px solid var(--glass-border);
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 1.5rem; border-bottom: 0.5px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
+
+  .close-btn {
+    background: var(--glass-bg); border: 0.5px solid var(--glass-border);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--blanc); font-size: 18px;
+    transition: all 0.2s;
+  }
+  .close-btn:hover { background: var(--glass-hover); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+
+  .cart-item {
+    display: flex; gap: 12px; padding: 1rem;
+    background: var(--glass-bg); border: 0.5px solid var(--glass-border);
+    border-radius: 12px; margin-bottom: 10px;
+    position: relative;
+  }
+  .cart-item-img { width: 64px; height: 64px; border-radius: 8px; object-fit: contain; background: var(--gris-2); flex-shrink: 0; padding: 4px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .cart-item-variant { font-size: 12px; color: var(--gris-text); }
+  .cart-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--rouge); }
+  .cart-item-remove {
+    position: absolute; top: 8px; right: 8px;
+    background: none; border: none; color: var(--gris-text);
+    cursor: pointer; font-size: 16px; padding: 4px;
+    transition: color 0.2s; line-height: 1;
+  }
+  .cart-item-remove:hover { color: var(--rouge); }
+
+  .cart-qty {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  }
+  .qty-btn {
+    background: var(--glass-bg); border: 0.5px solid var(--glass-border);
+    border-radius: 6px; width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--blanc); font-size: 16px; line-height: 1;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: var(--rouge); border-color: var(--rouge); }
+  .qty-val { font-size: 14px; font-weight: 500; min-width: 20px; text-align: center; }
+
+  .cart-footer { padding: 1.5rem; border-top: 0.5px solid var(--glass-border); }
+  .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  .cart-total-label { color: var(--gris-text); font-size: 14px; }
+  .cart-total-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--blanc); }
+
+  .cart-empty {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; gap: 1rem;
+    color: var(--gris-text); text-align: center; padding: 2rem;
+  }
+  .cart-empty-icon { font-size: 48px; opacity: 0.3; }
+
+  /* ─── TROC SECTION ────────────────────────────── */
+  .troc-section {
+    background: var(--gris-1);
+    border-top: 0.5px solid var(--glass-border);
+    border-bottom: 0.5px solid var(--glass-border);
+    padding: 5rem 0;
+  }
+
+  .troc-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .troc-visual {
+    position: relative; text-align: center;
+  }
+  .troc-arrows {
+    font-size: 48px; display: flex; align-items: center;
+    justify-content: center; gap: 1rem;
+    color: var(--rouge);
+  }
+  .troc-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; letter-spacing: 4px;
+    color: var(--gris-3);
+    line-height: 1;
+  }
+
+  .troc-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-text); }
+  .form-select, .form-input {
+    background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 10px; padding: 12px 16px;
+    color: var(--blanc); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; outline: none;
+    transition: all 0.3s; appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-select:focus, .form-input:focus {
+    border-color: var(--rouge);
+    box-shadow: 0 0 0 3px var(--rouge-glow);
+    background: rgba(255,255,255,0.06);
+  }
+  .form-select option { background: #111; color: white; }
+
+  .troc-estimate {
+    background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .estimate-label { font-size: 13px; color: var(--gris-text); }
+  .estimate-val { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--rouge); }
+
+  /* ─── SERVICES ────────────────────────────────── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px;
+    background: var(--glass-border);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 20px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--gris-1); padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: var(--gris-2); }
+  .service-icon { font-size: 32px; margin-bottom: 1rem; }
+  .service-title { font-size: 18px; font-weight: 500; margin-bottom: 0.5rem; }
+  .service-desc { font-size: 14px; color: var(--gris-text); line-height: 1.6; }
+
+  /* ─── REVIEWS ─────────────────────────────────── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+  .review-card {
+    background: var(--glass-bg);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .review-card:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+  .review-stars { color: #FFB800; font-size: 14px; margin-bottom: 0.75rem; }
+  .review-text { font-size: 14px; color: var(--gris-light); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--rouge); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: white; flex-shrink: 0;
+  }
+  .reviewer-name { font-size: 14px; font-weight: 500; }
+  .reviewer-city { font-size: 12px; color: var(--gris-text); }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--gris-1);
+    border-top: 0.5px solid var(--glass-border);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand p { font-size: 14px; color: var(--gris-text); margin-top: 1rem; max-width: 300px; line-height: 1.7; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-text); margin-bottom: 1rem; }
+  .footer-col a { display: block; color: var(--gris-light); text-decoration: none; font-size: 14px; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--rouge); }
+
+  .footer-bottom {
+    max-width: 1400px; margin: 0 auto;
+    border-top: 0.5px solid var(--glass-border);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--gris-text); }
+
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--glass-bg); border: 0.5px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris-text); text-decoration: none;
+    font-size: 16px; transition: all 0.2s;
+  }
+  .social-link:hover { background: var(--rouge); border-color: var(--rouge); color: white; }
+
+  /* ─── LOADING SCREEN (styles complémentaires) ─── */
+  .loader-track {
+    width: 200px; height: 2px; background: var(--gris-4);
+    border-radius: 2px; overflow: hidden; margin-top: 20px;
+  }
+  .loader-bar {
+    width: 0%; height: 100%; background: var(--rouge);
+    transition: width 0.25s ease;
+  }
+  .loader-text {
+    font-family: 'Bebas Neue', sans-serif; font-size: 24px;
+    letter-spacing: 4px; color: var(--blanc);
+  }
+
+  /* ─── TOAST ───────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--gris-3); border: 0.5px solid var(--glass-border);
+    border-radius: 100px; padding: 12px 24px;
+    color: var(--blanc); font-size: 14px;
+    z-index: 2000; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-icon { font-size: 18px; }
+
+  /* ─── NO RESULTS ──────────────────────────────── */
+  .no-results {
+    grid-column: 1 / -1; text-align: center;
+    padding: 4rem; color: var(--gris-text);
+    font-size: 16px;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 900px) {
+    .desktop-nav { display: none; }
+    .burger { display: flex; }
+    .search-wrap { max-width: 220px; margin: 0 1rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .troc-grid { grid-template-columns: 1fr; }
+    .troc-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .product-card.featured { grid-column: span 1; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 1rem; }
+    .logo-text { font-size: 18px; }
+    .search-wrap { display: none; }
+    section { padding: 3rem 1rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  }
+
+  /* Correction de la grille pour éviter l'effet "collé" */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px; /* Espace propre entre les produits */
+    padding: 20px;
+}
+
+/* Style de la carte produit pour le côté "Luxe" */
+.product-card {
+    background: var(--gris-2);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+/* Effet de survol (ce que tu demandais) */
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--rouge);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+</style>
+</head>
+<body>
+
+<!-- ─── PRELOADER ─────────────────────────────────── -->
+<div id="preloader">
+  <div class="logo-icon" style="width:60px; height:60px; font-size:32px; margin-bottom:20px;">SB</div>
+  <div class="loader-text">SUCCÈS BUSINESS</div>
+  <div class="loader-track">
+    <div class="loader-bar" id="loaderBar"></div>
+  </div>
+</div>
+
+<!-- ─── HEADER ────────────────────────────────────── -->
+<header id="header">
+  <a href="#" class="logo-wrap">
+    <div class="logo-icon">SB</div>
+    <div class="logo-text">SUCCÈS <span>BUSINESS</span></div>
+  </a>
+
+  <div class="desktop-nav">
+    <a href="#prestations" class="active">Prestations</a>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#iphones">iPhones</a>
+    <a href="#avis">Avis</a>
+    <a href="#troc">Troc</a>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Rechercher un produit..." autocomplete="off">
+  </div>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── MOBILE MENU ───────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#prestations" onclick="closeMenu()">✦ Prestations</a>
+    <a href="#catalogue" onclick="closeMenu()">✦ Catalogue</a>
+    <a href="#iphones" onclick="closeMenu()">✦ iPhones</a>
+    <a href="#avis" onclick="closeMenu()">✦ Avis clients</a>
+    <a href="#troc" onclick="closeMenu()">✦ Troc</a>
+  </nav>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-3d-wrapper">
+    <canvas id="iphone-canvas"></canvas>
+    <div id="hotspot-camera" class="hotspot" style="top: 40%; left: 45%;" data-label="Caméra Pro 48Mpx"></div>
+  </div>
+  <!-- <div class="hero-bg"></div> -->
+  <div class="hero-noise"></div>
+  <div style="position:relative;z-index:1; pointer-events: none;">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Technologie Premium · Cotonou & Abomey-Calavi
+    </div>
+    <h1>L'EXCELLENCE<br>EN <span class="accent">TECH</span></h1>
+    <p class="hero-sub">Smartphones, montres, tablettes et accessoires haut de gamme. Qualité certifiée, service irréprochable.</p>
+    <div class="hero-cta" style="pointer-events: all;">
+      <a href="#catalogue" class="btn-primary">
+        Voir le catalogue
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="#troc" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+        Faire un Troc
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ─── STATS ─────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">2<span>K+</span></div>
+    <div class="stat-label">Clients satisfaits</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">500<span>+</span></div>
+    <div class="stat-label">Produits vendus</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4<span>.9</span></div>
+    <div class="stat-label">Note moyenne</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24<span>H</span></div>
+    <div class="stat-label">Livraison express</div>
+  </div>
+</div>
+
+<!-- ─── PRESTATIONS ───────────────────────────────── -->
+<section id="prestations">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Nos services</div>
+      <div class="section-title">CE QUE NOUS OFFRONS</div>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-title">Vente de Smartphones</div>
+      <div class="service-desc">iPhones, Samsung, Xiaomi et plus. Tous neufs, déballés en votre présence avec garantie constructeur.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Troc & Reprise</div>
+      <div class="service-desc">Échangez votre ancien appareil contre le modèle de vos rêves. Évaluation honnête et immédiate.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-title">Livraison Express</div>
+      <div class="service-desc">Livraison sur Cotonou, Abomey-Calavi et environs en moins de 24h. Suivi en temps réel.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <div class="service-title">Garantie & SAV</div>
+      <div class="service-desc">Tous nos produits sont garantis. Support technique disponible 7j/7 via WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATALOGUE ─────────────────────────────────── -->
+<section id="catalogue" style="padding-top:3rem;">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Catalogue</div>
+      <div class="section-title">NOS PRODUITS</div>
+    </div>
+    <a href="#troc" class="btn-secondary" style="font-size:13px;padding:10px 20px;">Faire un troc ↗</a>
+  </div>
+
+  <div class="categories-bar" id="categoryFilters">
+    <button class="cat-btn active" data-cat="all" onclick="filterCategory('all')"><span class="cat-icon">🎯</span> Tout voir</button>
+    <button class="cat-btn" data-cat="smartphone" onclick="filterCategory('smartphone')"><span class="cat-icon">📱</span> Smartphones</button>
+    <button class="cat-btn" data-cat="ordinateur" onclick="filterCategory('ordinateur')"><span class="cat-icon">💻</span> Ordinateurs</button>
+    <button class="cat-btn" data-cat="tablette" onclick="filterCategory('tablette')"><span class="cat-icon">📱</span> Tablettes</button>
+    <button class="cat-btn" data-cat="gaming" onclick="filterCategory('gaming')"><span class="cat-icon">🎮</span> Gaming</button>
+    <button class="cat-btn" data-cat="montre" onclick="filterCategory('montre')"><span class="cat-icon">⌚</span> Montres</button>
+    <button class="cat-btn" data-cat="audio" onclick="filterCategory('audio')"><span class="cat-icon">🎧</span> Audio</button>
+    <button class="cat-btn" data-cat="accessoire" onclick="filterCategory('accessoire')"><span class="cat-icon">✨</span> Accessoires</button>
+  </div>
+
+  <div class="bento-grid" id="productsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ─── IPHONES SECTION ───────────────────────────── -->
+<section id="iphones" style="padding-top:3rem;">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Apple</div>
+      <div class="section-title">LA GAMME IPHONE</div>
+    </div>
+  </div>
+  <div style="background:var(--gris-1);border:0.5px solid var(--glass-border);border-radius:20px;padding:3rem 2rem;text-align:center;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,100px);letter-spacing:3px;color:var(--gris-3);line-height:1;margin-bottom:1rem;">iPHONE<br><span style="color:var(--rouge);">SÉRIE COMPLÈTE</span></div>
+    <p style="color:var(--gris-text);max-width:500px;margin:0 auto 2rem;">De l'iPhone 13 à l'iPhone 17, tous les modèles disponibles. Neufs et reconditionnés garantis. Explorez aussi Samsung, Huawei et bien d'autres dans notre catalogue complet.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;" id="iphoneModels"></div>
+  </div>
+</section>
+
+<!-- ─── TROC SECTION ──────────────────────────────── -->
+<div class="troc-section" id="troc">
+  <div class="section-inner">
+    <div class="troc-grid">
+      <div class="troc-visual">
+        <div class="troc-label">TROC</div>
+        <div class="troc-arrows">
+          <span>📱</span>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+          <span>✨</span>
+        </div>
+        <p style="color:var(--gris-text);margin-top:1rem;font-size:14px;">Échangez simplement et rapidement</p>
+      </div>
+      <div>
+        <div class="section-tag">Exclusivité</div>
+        <div class="section-title" style="margin-bottom:2rem;">ÉCHANGEZ<br>VOTRE MOBILE</div>
+        <div class="troc-form" id="trocForm">
+          <div class="form-group">
+            <label class="form-label">Votre modèle actuel</label>
+            <select class="form-select" id="currentModel" onchange="updateEstimate()">
+              <option value="">Sélectionnez votre modèle</option>
+              <optgroup label="Apple">
+                <option value="iphone13">iPhone 13</option>
+                <option value="iphone13pro">iPhone 13 Pro</option>
+                <option value="iphone14">iPhone 14</option>
+                <option value="iphone14pro">iPhone 14 Pro</option>
+                <option value="iphone15">iPhone 15</option>
+                <option value="iphone15pro">iPhone 15 Pro</option>
+                <option value="iphone16">iPhone 16</option>
+              </optgroup>
+              <optgroup label="Samsung">
+                <option value="s23">Samsung S23</option>
+                <option value="s24">Samsung S24</option>
+                <option value="s25">Samsung S25 Ultra</option>
+              </optgroup>
+              <optgroup label="Autres">
+                <option value="huawei">Huawei Mate/P</option>
+                <option value="infinix">Infinix</option>
+                <option value="tecno">Tecno</option>
+                <option value="autre">Autre modèle</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">État de votre appareil</label>
+            <select class="form-select" id="deviceState" onchange="updateEstimate()">
+              <option value="">Sélectionnez l'état</option>
+              <option value="neuf">Comme neuf (aucune rayure)</option>
+              <option value="bon">Bon état (légères marques)</option>
+              <option value="moyen">État moyen (rayures visibles)</option>
+              <option value="abime">Abîmé (écran fissuré, etc.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Modèle souhaité</label>
+            <select class="form-select" id="desiredModel">
+              <option value="">Quel appareil voulez-vous ?</option>
+              <optgroup label="Apple">
+                <option value="iphone13">iPhone 13 (128 Go)</option>
+                <option value="iphone14">iPhone 14 (128 Go)</option>
+                <option value="iphone14pro">iPhone 14 Pro (128 Go)</option>
+                <option value="iphone15">iPhone 15 (128 Go)</option>
+                <option value="iphone15pro">iPhone 15 Pro (128 Go)</option>
+                <option value="iphone15promax">iPhone 15 Pro Max (256 Go)</option>
+                <option value="iphone16">iPhone 16 (128 Go)</option>
+                <option value="iphone16pro">iPhone 16 Pro (256 Go)</option>
+                <option value="iphone16promax">iPhone 16 Pro Max (256 Go)</option>
+                <option value="iphone17">iPhone 17 (128 Go)</option>
+                <option value="iphone17pro">iPhone 17 Pro (256 Go)</option>
+              </optgroup>
+              <optgroup label="Samsung">
+                <option value="s24">Samsung Galaxy S24 Ultra</option>
+                <option value="s25">Samsung Galaxy S25 Ultra</option>
+              </optgroup>
+              <optgroup label="Autres Marques">
+                <option value="huawei">Huawei Mate 70 Pro</option>
+                <option value="infinix">Infinix Note 40 Pro</option>
+                <option value="tecno">Tecno Phantom X2</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre nom</label>
+            <input type="text" class="form-input" id="trocName" placeholder="Entrez votre nom">
+          </div>
+
+          <div class="troc-estimate" id="trocEstimate" style="display:none;">
+            <div>
+              <div class="estimate-label">Estimation reprise</div>
+              <div class="estimate-val" id="estimateVal">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="estimate-label">À payer en +</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blanc);" id="complementVal">—</div>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="submitTroc()" style="width:100%;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 16.424c-.24.671-1.394 1.292-1.926 1.376-.483.075-1.093.107-1.764-.107-.408-.13-.93-.305-1.596-.598-2.808-1.219-4.642-4.089-4.782-4.28-.14-.19-1.145-1.52-1.145-2.9 0-1.38.724-2.059 1.01-2.352a1.06 1.06 0 0 1 .77-.33c.19 0 .38.005.546.01.162.006.397-.063.625.476.231.55.784 1.913.852 2.052.07.14.116.304.023.487-.09.18-.135.293-.269.452-.135.16-.284.356-.405.478-.12.123-.247.255-.106.497.14.24.622 1.028 1.337 1.664.919.823 1.695 1.076 1.94 1.195.242.118.383.1.523-.06.14-.16.596-.695.755-.933.159-.24.317-.198.535-.12.218.08 1.389.655 1.627.774.24.118.4.178.46.276.06.099.06.57-.18 1.24z"/></svg>
+            Contacter sur WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── AVIS ───────────────────────────────────────── -->
+<section id="avis">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Témoignages</div>
+      <div class="section-title">ILS NOUS FONT CONFIANCE</div>
+    </div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--rouge);">★ 4.9/5</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"J'ai reçu mon iPhone 16 Pro en moins de 2h après commande. L'emballage était parfait et le produit 100% authentique. Je recommande vivement !"</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <div class="reviewer-name">Aïda Kpadonou</div>
+          <div class="reviewer-city">Cotonou</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Le service troc est incroyable ! J'ai échangé mon iPhone 13 contre un 15 Pro avec un complément très raisonnable. Toute l'équipe est professionnelle."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">KD</div>
+        <div>
+          <div class="reviewer-name">Kossi Dossou</div>
+          <div class="reviewer-city">Abomey-Calavi</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Mon Samsung S25 Ultra est arrivé bien emballé avec tous ses accessoires. La garantie de 12 mois m'a convaincu. Le SAV est réactif sur WhatsApp."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MO</div>
+        <div>
+          <div class="reviewer-name">Muriel Ogoubiyi</div>
+          <div class="reviewer-city">Porto-Novo</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">"Prix compétitifs et produits authentiques. J'ai acheté l'iPad Pro M4 pour mon travail. Très satisfaite de la qualité et du suivi après-vente."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">FH</div>
+        <div>
+          <div class="reviewer-name">Fatima Hounsou</div>
+          <div class="reviewer-city">Parakou</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Succès Business c'est le top ! Je leur fais confiance depuis 2 ans pour tous mes achats tech. Jamais déçu, toujours des produits originaux."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">BI</div>
+        <div>
+          <div class="reviewer-name">Brice Idossou</div>
+          <div class="reviewer-city">Cotonou</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"L'Apple Watch Series 10 que j'ai achetée fonctionne parfaitement. Livraison rapide, vendeur honnête. Je recommande les yeux fermés !"</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RN</div>
+        <div>
+          <div class="reviewer-name">Rose Nonvide</div>
+          <div class="reviewer-city">Calavi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo-wrap" style="text-decoration:none;">
+        <div class="logo-icon">SB</div>
+        <div class="logo-text">SUCCÈS <span>BUSINESS</span></div>
+      </a>
+      <p>Votre destination tech premium au Bénin. Produits authentiques, service irréprochable, livraison express.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#prestations">Prestations</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#iphones">iPhones</a>
+      <a href="#avis">Avis</a>
+      <a href="#troc">Troc</a>
+    </div>
+    <div class="footer-col">
+      <h4>Produits</h4>
+      <a href="#catalogue">iPhones</a>
+      <a href="#catalogue">Samsung Galaxy</a>
+      <a href="#catalogue">Montres</a>
+      <a href="#catalogue">Tablettes</a>
+      <a href="#catalogue">Accessoires</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="https://wa.me/22900000000">WhatsApp</a>
+      <a href="#">Cotonou, Bénin</a>
+      <a href="#">Abomey-Calavi</a>
+      <a href="#">Lun–Sam : 8h–20h</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Succès Business. Tous droits réservés.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      </a>
+      <a href="#" class="social-link" title="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" class="social-link" title="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── CART SIDEBAR ───────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">MON PANIER</div>
+    <button class="close-btn" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total estimé</span>
+      <span class="cart-total-val" id="cartTotal">0 FCFA</span>
+    </div>
+    <button class="btn-primary" onclick="checkoutWhatsApp()" style="width:100%;justify-content:center;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      Commander sur WhatsApp
+    </button>
+    <button class="btn-secondary" onclick="clearCart()" style="width:100%;justify-content:center;margin-top:10px;font-size:13px;">Vider le panier</button>
+  </div>
+</div>
+
+<!-- ─── TOAST ──────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Produit ajouté au panier</span>
+</div>
+
+<!-- SCRIPTS IMMERSIFS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const WHATSAPP = '22967000000'; // ← Remplacez par votre numéro WhatsApp
+
+const products = [
+  {
+    id: 1, category: 'smartphone', badge: 'Pro', badgeType: '',
+    name: 'iPhone 16 Pro',
+    variant: 'Titane Désert · 256 Go',
+    price: 950000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg',
+    featured: true
+  },
+  {
+    id: 2, category: 'smartphone', badge: 'Best-seller', badgeType: 'hot',
+    name: 'Samsung Galaxy S25 Ultra',
+    variant: 'Noir Titanium · 256 Go',
+    price: 920000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/71WkadnZqlL._AC_SL1500_.jpg'
+  },
+  {
+    id: 3, category: 'audio', badge: 'Premium', badgeType: '',
+    name: 'AirPods Max',
+    variant: 'Gris Sidéral · ANC',
+    price: 395000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/81thV7-W-pL._AC_SL1500_.jpg'
+  },
+  {
+    id: 4, category: 'ordinateur', badge: 'Pro', badgeType: '',
+    name: 'MacBook Air M3',
+    variant: 'Minuit · 13" · 256 Go',
+    price: 850000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/71f5Eu5lJSL._AC_SL1500_.jpg'
+  },
+  {
+    id: 5, category: 'tablette', badge: 'Nouveau', badgeType: 'new',
+    name: 'iPad Pro M4',
+    variant: 'Nano-texturé · 13"',
+    price: 1100000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg'
+  },
+  {
+    id: 6, category: 'audio', badge: '', badgeType: '',
+    name: 'AirPods Pro 2',
+    variant: 'USB-C · MagSafe',
+    price: 165000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/61SUj2W5yXL._AC_SL1500_.jpg'
+  },
+  {
+    id: 7, category: 'accessoire', badge: 'Essentiel', badgeType: '',
+    name: 'Chargeur 20W Apple',
+    variant: 'Adaptateur USB-C',
+    price: 15000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/41-i2ScaS9L._AC_SL1000_.jpg'
+  },
+  {
+    id: 8, category: 'accessoire', badge: '', badgeType: '',
+    name: 'Câble USB-C vers USB-C',
+    variant: 'Tressé · 1m',
+    price: 12000, priceLabel: 'FCFA',
+    img: 'https://m.media-amazon.com/images/I/516R0GzH1RL._AC_SL1500_.jpg'
+  },
+];
+
+const iphoneModels = [
+  { name: 'iPhone 13', price: '220 000' },
+  { name: 'iPhone 14', price: '310 000' },
+  { name: 'iPhone 14 Pro', price: '370 000' },
+  { name: 'iPhone 15', price: '360 000' },
+  { name: 'iPhone 15 Pro', price: '400 000' },
+  { name: 'iPhone 15 Pro Max', price: '430 000' },
+  { name: 'iPhone 16', price: '380 000' },
+  { name: 'iPhone 16 Pro', price: '450 000' },
+  { name: 'iPhone 16 Pro Max', price: '490 000' },
+  { name: 'iPhone 17', price: '480 000' },
+  { name: 'iPhone 17 Pro', price: '560 000' },
+];
+
+const trocValues = {
+  iphone13: 120000, iphone13pro: 170000, iphone14: 200000,
+  iphone14pro: 250000, iphone15: 280000, iphone15pro: 320000,
+  iphone16: 360000, s23: 160000, s24: 210000, s25: 250000,
+  huawei: 180000, infinix: 120000, tecno: 140000, autre: 80000
+};
+const stateMultiplier = { neuf: 1, bon: 0.85, moyen: 0.65, abime: 0.40 };
+const desiredPrices = {
+  iphone13: 220000, iphone14: 310000, iphone14pro: 370000,
+  iphone15: 360000, iphone15pro: 400000, iphone15promax: 430000,
+  iphone16: 380000, iphone16pro: 450000, iphone16promax: 490000,
+  iphone17: 480000, iphone17pro: 560000,
+  s24: 480000, s25: 520000,
+  huawei: 460000, infinix: 220000, tecno: 240000
+};
+
+// ─── CART STATE ────────────────────────────────────────────────────────────
+let cart = [];
+let activeCategory = 'all';
+
+// ─── FORMAT ────────────────────────────────────────────────────────────────
+function fmt(n) {
+  return n.toLocaleString('fr-FR') + ' FCFA';
+}
+
+// ─── RENDER PRODUCTS ───────────────────────────────────────────────────────
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="no-results">Aucun produit trouvé pour votre recherche.</div>';
+    return;
+  }
+  grid.innerHTML = list.map((p, i) => `
+    <div class="product-card ${p.featured ? 'featured' : ''}" data-id="${p.id}">
+      <div class="product-img-wrap">
+        ${p.badge ? `<div class="product-badge ${p.badgeType}">${p.badge}</div>` : ''}
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Succes+Business'">
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${getCatLabel(p.category)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-variant">${p.variant}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price.toLocaleString('fr-FR')} <small>${p.priceLabel}</small></div>
+          <div style="flex:1; display:flex; justify-content:flex-end; max-width:180px;">
+            <button class="add-cart-btn" onclick="addToCartAndNotify(${p.id})">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              Ajouter au panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCatLabel(cat) {
+  const labels = {
+    all: 'Tous',
+    smartphone: 'Smartphone',
+    gaming: 'Gaming',
+    ordinateur: 'Ordinateur',
+    accessoire: 'Accessoire'
+  };
+  return labels[cat] || cat;
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────────────
+function filterCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-cat="${cat}"]`).classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let filtered = products;
+  if (activeCategory !== 'all') filtered = filtered.filter(p => p.category === activeCategory);
+  if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.variant.toLowerCase().includes(q) || getCatLabel(p.category).toLowerCase().includes(q));
+  renderProducts(filtered);
+}
+
+// ─── SEARCH ───────────────────────────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('input', () => {
+  applyFilters();
+});
+
+// ─── CART ──────────────────────────────────────────────────────────────────
+function addToCartAndNotify(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  
+  saveCart();
+  renderCart();
+  showToast(`Produit ajouté : ${product.name} ✓`);
+  // Note: On n'ouvre pas WhatsApp immédiatement ici pour permettre le multi-achat, 
+  // c'est plus ergonomique pour un site "Luxe".
+}
+
+function saveCart() { localStorage.setItem('sb_cart_v2', JSON.stringify(cart)); }
+function loadCart() { cart = JSON.parse(localStorage.getItem('sb_cart_v2')) || []; renderCart(); }
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else { saveCart(); renderCart(); }
+}
+
+function clearCart() {
+  if (!confirm('Vider tout le panier ?')) return;
+  cart = [];
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((a, i) => a + i.qty, 0);
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (!cart.length) {
+    itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Votre panier est vide</p><p style="font-size:13px;color:var(--gris-text);">Ajoutez des produits depuis le catalogue</p></div>';
+    footerEl.style.display = 'none';
+    return;
+  }
+
+  footerEl.style.display = 'block';
+  document.getElementById('cartTotal').textContent = fmt(total);
+
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/64x64?text=Produit'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-variant">${item.variant}</div>
+        <div class="cart-item-price">${(item.price * item.qty).toLocaleString('fr-FR')} FCFA</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const sidebar = document.getElementById('cartSidebar');
+  const isOpen = sidebar.classList.contains('open');
+  overlay.classList.toggle('open', !isOpen);
+  sidebar.classList.toggle('open', !isOpen);
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+
+function checkoutWhatsApp() {
+  const WHATSAPP_PHONE = '229XXXXXXXXXX'; // Placeholder : Insérez votre numéro ici
+  if (!cart.length) return;
+  
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  let message = `Bonjour Succès Business ! 👋\n\nJe souhaite commander les articles suivants :\n\n`;
+  
+  cart.forEach(item => {
+    message += `• *${item.name}* (${item.qty}x)\n`;
+    message += `  _${item.variant}_\n`;
+    message += `  Sous-total : ${(item.price * item.qty).toLocaleString('fr-FR')} FCFA\n\n`;
+  });
+  
+  message += `💰 *TOTAL DE LA COMMANDE : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci de me confirmer la disponibilité et les délais de livraison.`;
+  window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+// ─── MOBILE MENU ───────────────────────────────────────────────────────────
+function toggleMenu() {
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+
+function closeMenu() {
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────
+let toastTimeout;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ─── TROC ──────────────────────────────────────────────────────────────────
+function updateEstimate() {
+  const model = document.getElementById('currentModel').value;
+  const state = document.getElementById('deviceState').value;
+  const estDiv = document.getElementById('trocEstimate');
+
+  if (!model || !state) { estDiv.style.display = 'none'; return; }
+
+  const base = trocValues[model] || 80000;
+  const mult = stateMultiplier[state] || 0.5;
+  const reprise = Math.round(base * mult);
+
+  document.getElementById('estimateVal').textContent = fmt(reprise);
+  estDiv.style.display = 'flex';
+
+  const desired = document.getElementById('desiredModel').value;
+  if (desired && desiredPrices[desired]) {
+    const complement = Math.max(0, desiredPrices[desired] - reprise);
+    document.getElementById('complementVal').textContent = fmt(complement);
+  } else {
+    document.getElementById('complementVal').textContent = '—';
+  }
+}
+
+function submitTroc() {
+  const model = document.getElementById('currentModel').value;
+  const state = document.getElementById('deviceState').value;
+  const desired = document.getElementById('desiredModel').value;
+  const name = document.getElementById('trocName').value;
+
+  const modelOptions = document.getElementById('currentModel');
+  const stateOptions = document.getElementById('deviceState');
+  const desiredOptions = document.getElementById('desiredModel');
+
+  const modelLabel = modelOptions.options[modelOptions.selectedIndex]?.text || model;
+  const stateLabel = stateOptions.options[stateOptions.selectedIndex]?.text || state;
+  const desiredLabel = desiredOptions.options[desiredOptions.selectedIndex]?.text || desired;
+
+  if (!model || !state || !desired) {
+    showToast('⚠️ Veuillez remplir tous les champs');
+    return;
+  }
+
+  let msg = `Bonjour Succès Business ! 👋\n\nJe souhaite faire un *TROC* :\n\n`;
+  if (name) msg += `👤 Mon nom : ${name}\n`;
+  msg += `📱 Mon appareil actuel : *${modelLabel}*\n`;
+  msg += `📊 État : ${stateLabel}\n`;
+  msg += `✨ Je veux : *${desiredLabel}*\n\n`;
+
+  const base = trocValues[model] || 80000;
+  const mult = stateMultiplier[state] || 0.5;
+  const reprise = Math.round(base * mult);
+  msg += `💰 Estimation reprise : ${fmt(reprise)}\n`;
+
+  if (desired && desiredPrices[desired]) {
+    const complement = Math.max(0, desiredPrices[desired] - reprise);
+    msg += `➕ Complément estimé : ${fmt(complement)}\n`;
+  }
+  msg += `\nMerci de confirmer et planifier l'échange.`;
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ─── IPHONE MODELS ─────────────────────────────────────────────────────────
+function renderIphoneModels() {
+  const container = document.getElementById('iphoneModels');
+  container.innerHTML = iphoneModels.map(m => `
+    <div style="background:var(--glass-bg);border:0.5px solid var(--glass-border);border-radius:12px;padding:12px 16px;text-align:center;cursor:pointer;transition:all 0.2s;"
+      onmouseover="this.style.borderColor='var(--rouge)';this.style.background='rgba(227,6,19,0.08)'"
+      onmouseout="this.style.borderColor='var(--glass-border)';this.style.background='var(--glass-bg)'">
+      <div style="font-size:12px;color:var(--gris-text);margin-bottom:2px;">${m.name}</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--rouge);">${m.price}</div>
+      <div style="font-size:10px;color:var(--gris-text);">FCFA</div>
+    </div>
+  `).join('');
+}
+
+// ─── HEADER SCROLL ─────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (window.scrollY > 20) {
+    header.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+  } else {
+    header.style.borderBottomColor = 'var(--glass-border)';
+  }
+});
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+renderProducts(products);
+loadCart();
+renderIphoneModels();
+
+// (L'observer d'animations est maintenant géré dans initSequence,
+//  après le préchargement complet des frames)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ─── EXPERIENCE 3D — IMAGE SEQUENCE SCROLL  (version production-ready) ─────
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ① ENREGISTREMENT OBLIGATOIRE — sans ça, ScrollTrigger est muet
+gsap.registerPlugin(ScrollTrigger);
+
+// ── CONFIG ──────────────────────────────────────────────────────────────────
+const SEQ = {
+  frameCount : 147,
+  path : i => `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`,
+  srcW : 1280,
+  srcH : 720,
+  scrollLength : 2500,
+};
+
+// ── CANVAS SETUP ────────────────────────────────────────────────────────────
+const canvas  = document.getElementById('iphone-canvas');
+const ctx     = canvas.getContext('2d');
+const state   = { frame: 0 };
+const images  = [];
+// ── CONFIG ET ÉTAT ──────────────────────────────────────────────────────────
+const frameCount = 100; 
+const images = [];
+let imagesLoaded = 0;
+const state = { frame: 0 };
+
+/**
+ * CORRECTION BUG 1 & 2 — Resize Canvas via Wrapper
+ * On synchronise les dimensions internes du canvas sur le wrapper réel.
+ */
+function resizeCanvas() {
+  const wrapper = document.querySelector('.hero-3d-wrapper');
+  if (!wrapper || wrapper.clientWidth === 0) return false;
+  
+  canvas.width  = wrapper.clientWidth;
+  canvas.height = wrapper.clientHeight;
+  return true;
+}
+// ── CHARGEMENT DES IMAGES ───────────────────────────────────────────────────
+function preloadImages() {
+  console.log("🚀 Lancement du chargement...");
+  for (let i = 0; i < frameCount; i++) {
+    const img = new Image();
+    const frameIndex = (i + 1).toString().padStart(4, '0');
+    // CHEMIN ABSOLU : Garanti sans 404 si le dossier assets est à la racine
+    img.src = `/assets/frames/frame_${frameIndex}.webp`; 
+    
+    img.onload = () => {
+      imagesLoaded++;
+      // Mise à jour visuelle de la barre de chargement
+      const pct = Math.round((imagesLoaded / frameCount) * 100);
+      const loaderBar = document.getElementById('loaderBar');
+      if (loaderBar) loaderBar.style.width = pct + '%';
+
+function setupCanvasSize() {
+  const wrapper = document.querySelector('.hero-3d-wrapper');
+  if (wrapper && wrapper.clientWidth > 0) {
+    canvas.width = wrapper.clientWidth;
+    canvas.height = wrapper.clientHeight;
+    console.log("📏 Canvas redimensionné :", canvas.width, "x", canvas.height);
+    render(); // Premier rendu forcé
+  } else {
+    requestAnimationFrame(setupCanvasSize); // Attend le calcul CSS
+      if (imagesLoaded === frameCount) {
+        console.log("✅ TOUTES les frames sont chargées.");
+        initAnimation();
+      }
+    };
+    img.onerror = () => console.error("❌ Erreur 404 sur :", img.src);
+    images[i] = img;
+  }
+}
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+function render() {
+  const idx = Math.max(0, Math.min(SEQ.frameCount - 1, Math.round(state.frame)));
+  const canvas = document.getElementById("iphone-canvas");
+  const ctx = canvas.getContext("2d");
+  const idx = Math.max(0, Math.min(frameCount - 1, Math.round(state.frame)));
+  const img = images[idx];
+  
+  if (!img || !img.complete || img.naturalWidth === 0) return;
+  
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  
+  const hotspot = document.getElementById('hotspot-camera');
+  if (hotspot) {
+    hotspot.style.display = (idx > 65 && idx < 80) ? 'block' : 'none';
+  }
+}
+
+// ── PRÉCHARGEMENT STRICT ────────────────────────────────────────────────────
+function preloadImages() {
+  for (let i = 0; i < SEQ.frameCount; i++) {
+    const img = new Image();
+    img.onload = () => {
+      imagesLoaded++;
+      console.log(`✅ Frame chargée : ${i + 1}/${SEQ.frameCount}`);
+      const pct = Math.round((imagesLoaded / SEQ.frameCount) * 100);
+      const loaderBar = document.getElementById('loaderBar');
+      if (loaderBar) loaderBar.style.width = pct + '%';
+      if (imagesLoaded === SEQ.frameCount) {
+        console.log("🚀 Toutes les images sont prêtes. Lancement de la séquence.");
+        initSequence();
+      }
+    };
+    img.onerror = () => {
+      console.error(`❌ Erreur de chargement sur la frame ${i + 1} : ./assets/frames/frame-${String(i+1).padStart(4, '0')}.webp`);
+      imagesLoaded++;
+      if (imagesLoaded === SEQ.frameCount) initSequence();
+    };
+    const path = `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`;
+    console.log('Chargement:', path);
+    img.src = path;
+    images[i] = img;
+  }
+}
+
+// ── INITIALISATION GSAP (après préchargement complet) ───────────────────────
+function initSequence() {
+// ── INITIALISATION DE L'ANIMATION (GSAP) ────────────────────────────────────
+function initAnimation() {
+  const canvas = document.getElementById("iphone-canvas");
+  const wrapper = document.querySelector('.hero-3d-wrapper');
+  if (!wrapper) return;
+
+  // Sécurité : Ne pas lancer si le wrapper n'est pas encore dimensionné
+  if (wrapper.clientWidth === 0) {
+    const startObserver = new ResizeObserver(() => {
+      if (wrapper.clientWidth > 0) {
+        startObserver.disconnect();
+        initSequence();
+      }
+    });
+    startObserver.observe(wrapper);
+    return;
+  }
+
+  
+  // Masquer le preloader
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    preloader.classList.add('hidden');
+    preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+  }
+
+  // Forçage du style et des dimensions
+  canvas.style.zIndex = '10';
+  canvas.style.position = 'relative';
+  function setCanvasSize() {
+    canvas.width = wrapper.clientWidth;
+    canvas.height = wrapper.clientHeight;
+    render();
+  }
+  
+  setupCanvasSize();
+  window.addEventListener('resize', setCanvasSize);
+  setCanvasSize();
+
+  // Setup du ResizeObserver pour les changements de taille ultérieurs
+  const ro = new ResizeObserver(() => {
+    if (resizeCanvas()) {
+      render();
+      ScrollTrigger.refresh();
+    }
+  });
+  ro.observe(wrapper);
+
+  // GSAP ScrollTrigger
+  gsap.to(state, {
+    frame   : SEQ.frameCount - 1,
+    frame   : frameCount - 1,
+    ease    : 'none',
+    onUpdate: render,
+    scrollTrigger: {
+      trigger : '.hero',
+      start   : 'top top',
+      end     : '+=' + SEQ.scrollLength,
+      end     : '+=2500',
+      scrub   : 0.8,
+      pin     : true,
+      snap    : { snapTo: 1 / (SEQ.frameCount - 1), duration: 0.05 },
+      markers : false,
+      snap    : { snapTo: 1 / (frameCount - 1), duration: 0.05 },
+    },
+  });
+
+    // 4. Parallaxe texte hero
+    gsap.to(['.hero h1', '.hero-sub', '.hero-badge'], {
+      y      : -120,
+      opacity: 0,
+      ease   : 'none',
+      scrollTrigger: {
+        trigger : '.hero',
+        start   : 'top top',
+        end     : '+=1000',
+        scrub   : true,
+      },
+    });
+
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', (e) => {
+      const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
+      gsap.to(canvas, { duration : 0.8, x: gamma * 0.5, ease: 'power2.out' });
+    }, { passive: true });
+  }
+
+  const hotspot = document.getElementById('hotspot-camera');
+  if (hotspot) {
+    hotspot.style.pointerEvents = 'auto';
+    hotspot.onclick = () => showToast('📸 Objectif ProRes 48 Mpx — Ultra-précision');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .review-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+}
+
+// ── LANCEMENT ───────────────────────────────────────────────────────────────
+renderProducts(products);
+loadCart();
+renderIphoneModels();
+preloadImages();
+</script>
+</body>
+</html>ientationEv  t) {
+    window.ad EventListener('deviceorientation', ( ) => {
+      const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
+      gsap.to(canvas, { du ation : 0.8, x: gamma * 0.5, ease: 'power2.out' });
+    }, { passive: true });
+  }
+
+  const hotspot = document.getElementById('hotspot-camera');
+  if (hotspot) {
+    hotspot.style.pointerEvents = 'auto';
+    hotspot.onclick = () => showToast('📸 Objectif  roRes 48 Mpx — Ultra-précision');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { scrub   : true,
+      if (entry.isInte secting) {
+        entry.target.styl .a imation = 'fa eSlideUp 0.6s ease both';
+        observer.unobserve( nt y.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .review-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+}
+
+// ── LANCEMENT ───────────────────────────────────────────────────────────────,
+    });
+
+  if (window.Deels();
+prvioadImageceOr
+</script>
+</body>
+</html>ientationEvent) {
+    window.addEventListener('deviceorientation', (e) => {
+      const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
+      gsap.to(canvas, { duration : 0.8, x: gamma * 0.5, ease: 'power2.out' });
+    }, { passive: true });
+  }
+
+  const hotspot = document.getElementById('hotspot-camera');
+  if (hotspot) {
+    hotspot.style.pointerEvents = 'auto';
+    hotspot.onclick = () => showToast('📸 Objectif ProRes 48 Mpx — Ultra-précision');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .review-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+}
+
+// ── LANCEMENT ───────────────────────────────────────────────────────────────
+renderProducts(products);
+loadCart();
+renderIphoneModels();
+preloadImages();
+</script>
+</body>
+</html>
