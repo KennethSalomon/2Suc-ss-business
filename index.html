@@ -1384,13 +1384,13 @@ window.addEventListener('scroll', () => {
 // ═══════════════════════════════════════════════════════════════════════
 // ─── ANIMATION 3D — IMAGE SEQUENCE SCROLL ──────────────────────────────
 // ═══════════════════════════════════════════════════════════════════════
-gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 
-// ── CONFIG ──────────────────────────────────────────────────────────────
-const FRAME_COUNT   = 147;                // nombre total de frames
-const SCROLL_LENGTH = 2500;              // hauteur de scroll pour l'animation (px)
-const FRAME_PATH    = i =>               // chemin vers chaque frame
-  `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`;
+    // ── CONFIG ──────────────────────────────────────────────────────────────
+    const FRAME_COUNT   = 151;                // nombre total de frames
+    const SCROLL_LENGTH = 2500;              // hauteur de scroll pour l'animation (px)
+    const FRAME_PATH    = i =>               // chemin vers chaque frame
+      `assets/frames/frames_ (${i + 1}).jpg`;
 
 // ── ÉTAT INTERNE ────────────────────────────────────────────────────────
 const canvas  = document.getElementById('iphone-canvas');
@@ -1427,23 +1427,33 @@ function renderFrame() {
 
 // ── PRÉCHARGEMENT DES FRAMES ────────────────────────────────────────────
 function preloadImages() {
+  const FRAME_COUNT = 151; // Vérifie bien que tu as 151 fichiers
+  let loadedCount = 0;
+
   for (let i = 0; i < FRAME_COUNT; i++) {
     const img = new Image();
+    
+    // On calcule le numéro de frame (i + 1 pour aller de 1 à 151)
+    const frameNumber = i + 1;
+    
+    // ATTENTION : Cette ligne doit correspondre EXACTEMENT à tes noms de fichiers
+    // Si tes fichiers s'appellent "frames_ (1).png", cette ligne est correcte :
+    img.src = `assets/frames/frames_ (${frameNumber}).png`; 
+    
     img.onload = () => {
       loadedCount++;
-      // Mise à jour de la barre de progression
       const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
       const bar = document.getElementById('loaderBar');
       if (bar) bar.style.width = pct + '%';
-      // Quand toutes les frames sont prêtes, démarrer
       if (loadedCount === FRAME_COUNT) initAnimation();
     };
+    
     img.onerror = () => {
-      // On comptabilise quand même les erreurs pour ne pas bloquer
+      console.error(`Erreur de chargement pour : ${img.src}`);
       loadedCount++;
       if (loadedCount === FRAME_COUNT) initAnimation();
     };
-    img.src = FRAME_PATH(i);
+    
     images[i] = img;
   }
 }
