@@ -16,7 +16,9 @@ const tempDir = path.join(__dirname, 'temp_frames');
 if (fs.existsSync(path.join(outputDir, 'frame_0001.webp'))) {
     console.log('--- Les frames sont déjà présentes au bon endroit. Abandon. ---');
     process.exit(0);
-}
+}  
+
+
 
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir);
 
