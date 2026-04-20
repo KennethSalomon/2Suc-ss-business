@@ -29,9 +29,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
     background: var(--noir);
     color: var(--blanc);
@@ -57,7 +55,6 @@
     border-bottom: 0.5px solid var(--glass-border);
     transition: all 0.3s ease;
   }
-
   .logo-wrap {
     display: flex; align-items: center; gap: 10px;
     text-decoration: none; flex-shrink: 0;
@@ -75,7 +72,6 @@
     color: var(--blanc); line-height: 1;
   }
   .logo-text span { color: var(--rouge); }
-
   .search-wrap {
     flex: 1; max-width: 480px; margin: 0 2rem;
     position: relative;
@@ -100,11 +96,9 @@
     width: 16px; height: 16px; color: var(--gris-text);
     pointer-events: none;
   }
-
   .header-actions {
     display: flex; align-items: center; gap: 8px; flex-shrink: 0;
   }
-
   .cart-btn {
     position: relative; background: var(--glass-bg);
     border: 0.5px solid var(--glass-border);
@@ -122,7 +116,6 @@
     display: flex; align-items: center; justify-content: center;
     padding: 0 5px;
   }
-
   .burger {
     display: none; flex-direction: column; gap: 5px;
     background: none; border: none; cursor: pointer;
@@ -186,45 +179,35 @@
   .hero {
     min-height: 100vh;
     display: flex; flex-direction: column;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
     text-align: center; padding: 120px 2rem 80px;
     position: relative; overflow: hidden;
     background: #000;
   }
-
   .hero-3d-wrapper {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     z-index: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    /* pointer-events: none retiré du wrapper — géré individuellement sur le canvas */
   }
-
   #iphone-canvas {
     display: block;
-    /* Les dimensions sont gérées par resizeCanvas() en JS */
-    /* max-width retiré — il interférait avec la mesure clientWidth */
-    pointer-events: none; /* le canvas lui-même bloque pas les clics */
+    pointer-events: none;
   }
-
   .hero-bg {
     position: absolute; inset: 0;
     background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(227,6,19,0.12) 0%, transparent 65%),
                 radial-gradient(ellipse 60% 40% at 80% 100%, rgba(227,6,19,0.06) 0%, transparent 60%);
   }
-
   .hero-noise {
     position: absolute; inset: 0; opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 256px;
   }
-
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--glass-bg); border: 0.5px solid var(--glass-border);
@@ -234,13 +217,11 @@
     animation: fadeSlideUp 0.8s ease both;
   }
   .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rouge); animation: pulse 2s infinite; }
-
   @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-
   .hero h1 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(56px, 10vw, 120px);
-    line-height: 0.95; 
+    line-height: 0.95;
     letter-spacing: 2px;
     color: var(--blanc); margin-bottom: 0.5rem;
     animation: fadeSlideUp 0.8s 0.1s ease both;
@@ -251,15 +232,14 @@
   /* Hotspots Interactifs */
   .hotspot {
     position: absolute;
-    width: 24px;
-    height: 24px;
+    width: 24px; height: 24px;
     background: var(--rouge);
     border: 3px solid white;
     border-radius: 50%;
     cursor: pointer;
     z-index: 10;
     box-shadow: 0 0 20px var(--rouge-glow-3d);
-    display: none; /* Affiché via JS à des frames spécifiques */
+    display: none;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
   .hotspot:hover { transform: scale(1.3); }
@@ -270,12 +250,10 @@
     max-width: 560px; margin: 0 auto 2.5rem;
     animation: fadeSlideUp 0.8s 0.2s ease both;
   }
-
   .hero-cta {
     display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
     animation: fadeSlideUp 0.8s 0.3s ease both;
   }
-
   .btn-primary {
     background: var(--rouge); color: white;
     border: none; border-radius: 100px;
@@ -286,7 +264,6 @@
   }
   .btn-primary:hover { background: var(--rouge-dark); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(227,6,19,0.35); }
   .btn-primary:active { transform: translateY(0); }
-
   .btn-secondary {
     background: var(--glass-bg); color: var(--blanc);
     border: 0.5px solid var(--glass-border); border-radius: 100px;
@@ -296,7 +273,6 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .btn-secondary:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
-
   .hero-scroll {
     position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -308,7 +284,6 @@
     animation: scrollLine 2s infinite;
   }
   @keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-
   @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
   /* ─── STATS BAR ───────────────────────────────── */
@@ -335,7 +310,6 @@
   section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
   .section-full { max-width: none; padding: 5rem 0; }
   .section-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
-
   .section-header {
     display: flex; align-items: flex-end; justify-content: space-between;
     margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
@@ -357,7 +331,6 @@
     margin-bottom: 3rem;
     align-items: center;
     justify-content: flex-start;
-  
   }
   .cat-btn {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -393,7 +366,6 @@
     border-radius: 20px;
     overflow: hidden;
   }
-
   .product-card {
     background: var(--gris-1);
     padding: 0; position: relative;
@@ -403,13 +375,13 @@
     overflow: hidden;
     border: 1px solid transparent;
   }
-  .product-card:hover { 
+  .product-card:hover {
     z-index: 10;
     transform: translateY(-10px);
-    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 
-      0 0 0 1px rgba(227, 6, 19, 0.2),
-      0 0 20px rgba(227, 6, 19, 0.05);
-    border-color: rgba(227, 6, 19, 0.4);
+    box-shadow: 0 30px 60px -12px rgba(0,0,0,0.9),
+      0 0 0 1px rgba(227,6,19,0.2),
+      0 0 20px rgba(227,6,19,0.05);
+    border-color: rgba(227,6,19,0.4);
   }
   .product-card::before {
     content: ''; position: absolute; inset: 0;
@@ -417,11 +389,7 @@
     opacity: 0; transition: opacity 0.3s;
   }
   .product-card:hover::before { opacity: 1; }
-
-  .product-card.featured {
-    grid-column: span 2;
-  }
-
+  .product-card.featured { grid-column: span 2; }
   .product-img-wrap {
     flex: 1; display: flex; align-items: center; justify-content: center;
     padding: 2.5rem 2rem 1rem; min-height: 200px;
@@ -432,7 +400,6 @@
     transition: transform 0.4s ease;
   }
   .product-card:hover .product-img-wrap img { transform: scale(1.05) translateY(-4px); }
-
   .product-badge {
     position: absolute; top: 1rem; left: 1rem;
     background: var(--rouge); color: white;
@@ -440,10 +407,8 @@
     font-size: 10px; font-weight: 600; letter-spacing: 1px;
     text-transform: uppercase;
   }
-
   .product-badge.new { background: #00C26F; }
   .product-badge.hot { background: #FF6B00; }
-
   .product-info {
     padding: 1.25rem 1.5rem 1.5rem;
     border-top: 0.5px solid var(--glass-border);
@@ -451,7 +416,6 @@
   .product-cat { font-size: 11px; letter-spacing: 2px; color: var(--rouge); text-transform: uppercase; margin-bottom: 4px; }
   .product-name { font-size: 17px; font-weight: 500; color: var(--blanc); margin-bottom: 2px; }
   .product-variant { font-size: 13px; color: var(--gris-text); margin-bottom: 1rem; }
-
   .product-footer {
     display: flex; align-items: center; justify-content: space-between;
     gap: 1rem;
@@ -461,7 +425,6 @@
     font-size: 26px; letter-spacing: 1px; color: var(--blanc);
   }
   .product-price small { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gris-text); margin-left: 4px; }
-
   .add-cart-btn {
     background: var(--rouge); color: white; border: none;
     border-radius: 100px; padding: 9px 16px;
@@ -470,9 +433,9 @@
     display: flex; align-items: center; gap: 6px;
     white-space: nowrap; width: 100%; justify-content: center;
   }
-  .add-cart-btn:hover { 
-    background: var(--rouge-dark); 
-    box-shadow: 0 8px 20px rgba(227, 6, 19, 0.4);
+  .add-cart-btn:hover {
+    background: var(--rouge-dark);
+    box-shadow: 0 8px 20px rgba(227,6,19,0.4);
   }
 
   /* ─── CART SIDEBAR ────────────────────────────── */
@@ -484,7 +447,6 @@
     transition: opacity 0.3s;
   }
   .cart-overlay.open { opacity: 1; pointer-events: all; }
-
   .cart-sidebar {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 1101;
     width: min(420px, 100vw);
@@ -495,13 +457,11 @@
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .cart-sidebar.open { transform: translateX(0); }
-
   .cart-header {
     padding: 1.5rem; border-bottom: 0.5px solid var(--glass-border);
     display: flex; align-items: center; justify-content: space-between;
   }
   .cart-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
-
   .close-btn {
     background: var(--glass-bg); border: 0.5px solid var(--glass-border);
     border-radius: 50%; width: 36px; height: 36px;
@@ -510,9 +470,7 @@
     transition: all 0.2s;
   }
   .close-btn:hover { background: var(--glass-hover); }
-
   .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
-
   .cart-item {
     display: flex; gap: 12px; padding: 1rem;
     background: var(--glass-bg); border: 0.5px solid var(--glass-border);
@@ -531,7 +489,6 @@
     transition: color 0.2s; line-height: 1;
   }
   .cart-item-remove:hover { color: var(--rouge); }
-
   .cart-qty {
     display: flex; align-items: center; gap: 8px; margin-top: 8px;
   }
@@ -544,12 +501,10 @@
   }
   .qty-btn:hover { background: var(--rouge); border-color: var(--rouge); }
   .qty-val { font-size: 14px; font-weight: 500; min-width: 20px; text-align: center; }
-
   .cart-footer { padding: 1.5rem; border-top: 0.5px solid var(--glass-border); }
   .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 1rem; }
   .cart-total-label { color: var(--gris-text); font-size: 14px; }
   .cart-total-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--blanc); }
-
   .cart-empty {
     display: flex; flex-direction: column; align-items: center;
     justify-content: center; height: 100%; gap: 1rem;
@@ -564,12 +519,10 @@
     border-bottom: 0.5px solid var(--glass-border);
     padding: 5rem 0;
   }
-
   .troc-grid {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 4rem; align-items: center;
   }
-
   .troc-visual {
     position: relative; text-align: center;
   }
@@ -584,9 +537,7 @@
     color: var(--gris-3);
     line-height: 1;
   }
-
   .troc-form { display: flex; flex-direction: column; gap: 1.25rem; }
-
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-text); }
   .form-select, .form-input {
@@ -604,7 +555,6 @@
     background: rgba(255,255,255,0.06);
   }
   .form-select option { background: #111; color: white; }
-
   .troc-estimate {
     background: var(--glass-bg);
     border: 0.5px solid var(--glass-border);
@@ -667,7 +617,6 @@
   .footer-col h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-text); margin-bottom: 1rem; }
   .footer-col a { display: block; color: var(--gris-light); text-decoration: none; font-size: 14px; margin-bottom: 8px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--rouge); }
-
   .footer-bottom {
     max-width: 1400px; margin: 0 auto;
     border-top: 0.5px solid var(--glass-border);
@@ -676,7 +625,6 @@
     flex-wrap: wrap; gap: 1rem;
   }
   .footer-bottom p { font-size: 13px; color: var(--gris-text); }
-
   .social-links { display: flex; gap: 10px; }
   .social-link {
     width: 36px; height: 36px; border-radius: 10px;
@@ -687,7 +635,7 @@
   }
   .social-link:hover { background: var(--rouge); border-color: var(--rouge); color: white; }
 
-  /* ─── LOADING SCREEN (styles complémentaires) ─── */
+  /* ─── LOADER ─────────────────────────────────── */
   .loader-track {
     width: 200px; height: 2px; background: var(--gris-4);
     border-radius: 2px; overflow: hidden; margin-top: 20px;
@@ -734,7 +682,6 @@
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .product-card.featured { grid-column: span 1; }
   }
-
   @media (max-width: 600px) {
     header { padding: 0 1rem; }
     .logo-text { font-size: 18px; }
@@ -745,37 +692,13 @@
     .hero-cta { flex-direction: column; align-items: center; }
     .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
   }
-
-  /* Correction de la grille pour éviter l'effet "collé" */
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 30px; /* Espace propre entre les produits */
-    padding: 20px;
-}
-
-/* Style de la carte produit pour le côté "Luxe" */
-.product-card {
-    background: var(--gris-2);
-    border: 1px solid var(--glass-border);
-    padding: 20px;
-    transition: all 0.4s ease;
-    cursor: pointer;
-}
-
-/* Effet de survol (ce que tu demandais) */
-.product-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--rouge);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
 </style>
 </head>
 <body>
 
 <!-- ─── PRELOADER ─────────────────────────────────── -->
 <div id="preloader">
-  <div class="logo-icon" style="width:60px; height:60px; font-size:32px; margin-bottom:20px;">SB</div>
+  <div class="logo-icon" style="width:60px;height:60px;font-size:32px;margin-bottom:20px;">SB</div>
   <div class="loader-text">SUCCÈS BUSINESS</div>
   <div class="loader-track">
     <div class="loader-bar" id="loaderBar"></div>
@@ -788,7 +711,6 @@
     <div class="logo-icon">SB</div>
     <div class="logo-text">SUCCÈS <span>BUSINESS</span></div>
   </a>
-
   <div class="desktop-nav">
     <a href="#prestations" class="active">Prestations</a>
     <a href="#catalogue">Catalogue</a>
@@ -796,14 +718,12 @@
     <a href="#avis">Avis</a>
     <a href="#troc">Troc</a>
   </div>
-
   <div class="search-wrap">
     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
     </svg>
     <input type="text" id="searchInput" placeholder="Rechercher un produit..." autocomplete="off">
   </div>
-
   <div class="header-actions">
     <button class="cart-btn" onclick="toggleCart()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -834,18 +754,17 @@
 <section class="hero">
   <div class="hero-3d-wrapper">
     <canvas id="iphone-canvas"></canvas>
-    <div id="hotspot-camera" class="hotspot" style="top: 40%; left: 45%;" data-label="Caméra Pro 48Mpx"></div>
+    <div id="hotspot-camera" class="hotspot" style="top:40%;left:45%;" data-label="Caméra Pro 48Mpx"></div>
   </div>
-  <!-- <div class="hero-bg"></div> -->
   <div class="hero-noise"></div>
-  <div style="position:relative;z-index:1; pointer-events: none;">
+  <div style="position:relative;z-index:1;pointer-events:none;">
     <div class="hero-badge">
       <div class="hero-badge-dot"></div>
       Technologie Premium · Cotonou & Abomey-Calavi
     </div>
     <h1>L'EXCELLENCE<br>EN <span class="accent">TECH</span></h1>
     <p class="hero-sub">Smartphones, montres, tablettes et accessoires haut de gamme. Qualité certifiée, service irréprochable.</p>
-    <div class="hero-cta" style="pointer-events: all;">
+    <div class="hero-cta" style="pointer-events:all;">
       <a href="#catalogue" class="btn-primary">
         Voir le catalogue
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
@@ -923,7 +842,6 @@
     </div>
     <a href="#troc" class="btn-secondary" style="font-size:13px;padding:10px 20px;">Faire un troc ↗</a>
   </div>
-
   <div class="categories-bar" id="categoryFilters">
     <button class="cat-btn active" data-cat="all" onclick="filterCategory('all')"><span class="cat-icon">🎯</span> Tout voir</button>
     <button class="cat-btn" data-cat="smartphone" onclick="filterCategory('smartphone')"><span class="cat-icon">📱</span> Smartphones</button>
@@ -934,10 +852,7 @@
     <button class="cat-btn" data-cat="audio" onclick="filterCategory('audio')"><span class="cat-icon">🎧</span> Audio</button>
     <button class="cat-btn" data-cat="accessoire" onclick="filterCategory('accessoire')"><span class="cat-icon">✨</span> Accessoires</button>
   </div>
-
-  <div class="bento-grid" id="productsGrid">
-    <!-- Rendered by JS -->
-  </div>
+  <div class="bento-grid" id="productsGrid"></div>
 </section>
 
 <!-- ─── IPHONES SECTION ───────────────────────────── -->
@@ -950,7 +865,7 @@
   </div>
   <div style="background:var(--gris-1);border:0.5px solid var(--glass-border);border-radius:20px;padding:3rem 2rem;text-align:center;">
     <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,100px);letter-spacing:3px;color:var(--gris-3);line-height:1;margin-bottom:1rem;">iPHONE<br><span style="color:var(--rouge);">SÉRIE COMPLÈTE</span></div>
-    <p style="color:var(--gris-text);max-width:500px;margin:0 auto 2rem;">De l'iPhone 13 à l'iPhone 17, tous les modèles disponibles. Neufs et reconditionnés garantis. Explorez aussi Samsung, Huawei et bien d'autres dans notre catalogue complet.</p>
+    <p style="color:var(--gris-text);max-width:500px;margin:0 auto 2rem;">De l'iPhone 13 à l'iPhone 17, tous les modèles disponibles. Neufs et reconditionnés garantis.</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;" id="iphoneModels"></div>
   </div>
 </section>
@@ -1040,7 +955,6 @@
             <label class="form-label">Votre nom</label>
             <input type="text" class="form-input" id="trocName" placeholder="Entrez votre nom">
           </div>
-
           <div class="troc-estimate" id="trocEstimate" style="display:none;">
             <div>
               <div class="estimate-label">Estimation reprise</div>
@@ -1051,9 +965,8 @@
               <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blanc);" id="complementVal">—</div>
             </div>
           </div>
-
           <button class="btn-primary" onclick="submitTroc()" style="width:100%;justify-content:center;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 16.424c-.24.671-1.394 1.292-1.926 1.376-.483.075-1.093.107-1.764-.107-.408-.13-.93-.305-1.596-.598-2.808-1.219-4.642-4.089-4.782-4.28-.14-.19-1.145-1.52-1.145-2.9 0-1.38.724-2.059 1.01-2.352a1.06 1.06 0 0 1 .77-.33c.19 0 .38.005.546.01.162.006.397-.063.625.476.231.55.784 1.913.852 2.052.07.14.116.304.023.487-.09.18-.135.293-.269.452-.135.16-.284.356-.405.478-.12.123-.247.255-.106.497.14.24.622 1.028 1.337 1.664.919.823 1.695 1.076 1.94 1.195.242.118.383.1.523-.06.14-.16.596-.695.755-.933.159-.24.317-.198.535-.12.218.08 1.389.655 1.627.774.24.118.4.178.46.276.06.099.06.57-.18 1.24z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
             Contacter sur WhatsApp
           </button>
         </div>
@@ -1075,68 +988,32 @@
     <div class="review-card">
       <div class="review-stars">★★★★★</div>
       <div class="review-text">"J'ai reçu mon iPhone 16 Pro en moins de 2h après commande. L'emballage était parfait et le produit 100% authentique. Je recommande vivement !"</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">AK</div>
-        <div>
-          <div class="reviewer-name">Aïda Kpadonou</div>
-          <div class="reviewer-city">Cotonou</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">AK</div><div><div class="reviewer-name">Aïda Kpadonou</div><div class="reviewer-city">Cotonou</div></div></div>
     </div>
     <div class="review-card">
       <div class="review-stars">★★★★★</div>
       <div class="review-text">"Le service troc est incroyable ! J'ai échangé mon iPhone 13 contre un 15 Pro avec un complément très raisonnable. Toute l'équipe est professionnelle."</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">KD</div>
-        <div>
-          <div class="reviewer-name">Kossi Dossou</div>
-          <div class="reviewer-city">Abomey-Calavi</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">KD</div><div><div class="reviewer-name">Kossi Dossou</div><div class="reviewer-city">Abomey-Calavi</div></div></div>
     </div>
     <div class="review-card">
       <div class="review-stars">★★★★★</div>
       <div class="review-text">"Mon Samsung S25 Ultra est arrivé bien emballé avec tous ses accessoires. La garantie de 12 mois m'a convaincu. Le SAV est réactif sur WhatsApp."</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">MO</div>
-        <div>
-          <div class="reviewer-name">Muriel Ogoubiyi</div>
-          <div class="reviewer-city">Porto-Novo</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">MO</div><div><div class="reviewer-name">Muriel Ogoubiyi</div><div class="reviewer-city">Porto-Novo</div></div></div>
     </div>
     <div class="review-card">
       <div class="review-stars">★★★★☆</div>
       <div class="review-text">"Prix compétitifs et produits authentiques. J'ai acheté l'iPad Pro M4 pour mon travail. Très satisfaite de la qualité et du suivi après-vente."</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">FH</div>
-        <div>
-          <div class="reviewer-name">Fatima Hounsou</div>
-          <div class="reviewer-city">Parakou</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">FH</div><div><div class="reviewer-name">Fatima Hounsou</div><div class="reviewer-city">Parakou</div></div></div>
     </div>
     <div class="review-card">
       <div class="review-stars">★★★★★</div>
       <div class="review-text">"Succès Business c'est le top ! Je leur fais confiance depuis 2 ans pour tous mes achats tech. Jamais déçu, toujours des produits originaux."</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">BI</div>
-        <div>
-          <div class="reviewer-name">Brice Idossou</div>
-          <div class="reviewer-city">Cotonou</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">BI</div><div><div class="reviewer-name">Brice Idossou</div><div class="reviewer-city">Cotonou</div></div></div>
     </div>
     <div class="review-card">
       <div class="review-stars">★★★★★</div>
       <div class="review-text">"L'Apple Watch Series 10 que j'ai achetée fonctionne parfaitement. Livraison rapide, vendeur honnête. Je recommande les yeux fermés !"</div>
-      <div class="reviewer">
-        <div class="reviewer-avatar">RN</div>
-        <div>
-          <div class="reviewer-name">Rose Nonvide</div>
-          <div class="reviewer-city">Calavi</div>
-        </div>
-      </div>
+      <div class="reviewer"><div class="reviewer-avatar">RN</div><div><div class="reviewer-name">Rose Nonvide</div><div class="reviewer-city">Calavi</div></div></div>
     </div>
   </div>
 </section>
@@ -1223,121 +1100,73 @@
   <span id="toastMsg">Produit ajouté au panier</span>
 </div>
 
-<!-- SCRIPTS IMMERSIFS -->
+<!-- ─── SCRIPTS ────────────────────────────────────── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
 <script>
-// ─── DATA ──────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
+// ─── DATA ──────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
 const WHATSAPP = '22967000000'; // ← Remplacez par votre numéro WhatsApp
 
 const products = [
-  {
-    id: 1, category: 'smartphone', badge: 'Pro', badgeType: '',
-    name: 'iPhone 16 Pro',
-    variant: 'Titane Désert · 256 Go',
-    price: 950000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg',
-    featured: true
-  },
-  {
-    id: 2, category: 'smartphone', badge: 'Best-seller', badgeType: 'hot',
-    name: 'Samsung Galaxy S25 Ultra',
-    variant: 'Noir Titanium · 256 Go',
-    price: 920000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/71WkadnZqlL._AC_SL1500_.jpg'
-  },
-  {
-    id: 3, category: 'audio', badge: 'Premium', badgeType: '',
-    name: 'AirPods Max',
-    variant: 'Gris Sidéral · ANC',
-    price: 395000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/81thV7-W-pL._AC_SL1500_.jpg'
-  },
-  {
-    id: 4, category: 'ordinateur', badge: 'Pro', badgeType: '',
-    name: 'MacBook Air M3',
-    variant: 'Minuit · 13" · 256 Go',
-    price: 850000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/71f5Eu5lJSL._AC_SL1500_.jpg'
-  },
-  {
-    id: 5, category: 'tablette', badge: 'Nouveau', badgeType: 'new',
-    name: 'iPad Pro M4',
-    variant: 'Nano-texturé · 13"',
-    price: 1100000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg'
-  },
-  {
-    id: 6, category: 'audio', badge: '', badgeType: '',
-    name: 'AirPods Pro 2',
-    variant: 'USB-C · MagSafe',
-    price: 165000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/61SUj2W5yXL._AC_SL1500_.jpg'
-  },
-  {
-    id: 7, category: 'accessoire', badge: 'Essentiel', badgeType: '',
-    name: 'Chargeur 20W Apple',
-    variant: 'Adaptateur USB-C',
-    price: 15000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/41-i2ScaS9L._AC_SL1000_.jpg'
-  },
-  {
-    id: 8, category: 'accessoire', badge: '', badgeType: '',
-    name: 'Câble USB-C vers USB-C',
-    variant: 'Tressé · 1m',
-    price: 12000, priceLabel: 'FCFA',
-    img: 'https://m.media-amazon.com/images/I/516R0GzH1RL._AC_SL1500_.jpg'
-  },
+  { id:1, category:'smartphone', badge:'Pro', badgeType:'', name:'iPhone 16 Pro', variant:'Titane Désert · 256 Go', price:950000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg', featured:true },
+  { id:2, category:'smartphone', badge:'Best-seller', badgeType:'hot', name:'Samsung Galaxy S25 Ultra', variant:'Noir Titanium · 256 Go', price:920000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/71WkadnZqlL._AC_SL1500_.jpg' },
+  { id:3, category:'audio', badge:'Premium', badgeType:'', name:'AirPods Max', variant:'Gris Sidéral · ANC', price:395000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/81thV7-W-pL._AC_SL1500_.jpg' },
+  { id:4, category:'ordinateur', badge:'Pro', badgeType:'', name:'MacBook Air M3', variant:'Minuit · 13" · 256 Go', price:850000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/71f5Eu5lJSL._AC_SL1500_.jpg' },
+  { id:5, category:'tablette', badge:'Nouveau', badgeType:'new', name:'iPad Pro M4', variant:'Nano-texturé · 13"', price:1100000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/61S98o56pVL._AC_SL1500_.jpg' },
+  { id:6, category:'audio', badge:'', badgeType:'', name:'AirPods Pro 2', variant:'USB-C · MagSafe', price:165000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/61SUj2W5yXL._AC_SL1500_.jpg' },
+  { id:7, category:'accessoire', badge:'Essentiel', badgeType:'', name:'Chargeur 20W Apple', variant:'Adaptateur USB-C', price:15000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/41-i2ScaS9L._AC_SL1000_.jpg' },
+  { id:8, category:'accessoire', badge:'', badgeType:'', name:'Câble USB-C vers USB-C', variant:'Tressé · 1m', price:12000, priceLabel:'FCFA', img:'https://m.media-amazon.com/images/I/516R0GzH1RL._AC_SL1500_.jpg' },
 ];
 
-const iphoneModels = [
-  { name: 'iPhone 13', price: '220 000' },
-  { name: 'iPhone 14', price: '310 000' },
-  { name: 'iPhone 14 Pro', price: '370 000' },
-  { name: 'iPhone 15', price: '360 000' },
-  { name: 'iPhone 15 Pro', price: '400 000' },
-  { name: 'iPhone 15 Pro Max', price: '430 000' },
-  { name: 'iPhone 16', price: '380 000' },
-  { name: 'iPhone 16 Pro', price: '450 000' },
-  { name: 'iPhone 16 Pro Max', price: '490 000' },
-  { name: 'iPhone 17', price: '480 000' },
-  { name: 'iPhone 17 Pro', price: '560 000' },
+const iphoneModelsList = [
+  { name:'iPhone 13', price:'220 000' }, { name:'iPhone 14', price:'310 000' },
+  { name:'iPhone 14 Pro', price:'370 000' }, { name:'iPhone 15', price:'360 000' },
+  { name:'iPhone 15 Pro', price:'400 000' }, { name:'iPhone 15 Pro Max', price:'430 000' },
+  { name:'iPhone 16', price:'380 000' }, { name:'iPhone 16 Pro', price:'450 000' },
+  { name:'iPhone 16 Pro Max', price:'490 000' }, { name:'iPhone 17', price:'480 000' },
+  { name:'iPhone 17 Pro', price:'560 000' },
 ];
 
 const trocValues = {
-  iphone13: 120000, iphone13pro: 170000, iphone14: 200000,
-  iphone14pro: 250000, iphone15: 280000, iphone15pro: 320000,
-  iphone16: 360000, s23: 160000, s24: 210000, s25: 250000,
-  huawei: 180000, infinix: 120000, tecno: 140000, autre: 80000
+  iphone13:120000, iphone13pro:170000, iphone14:200000, iphone14pro:250000,
+  iphone15:280000, iphone15pro:320000, iphone16:360000,
+  s23:160000, s24:210000, s25:250000,
+  huawei:180000, infinix:120000, tecno:140000, autre:80000
 };
-const stateMultiplier = { neuf: 1, bon: 0.85, moyen: 0.65, abime: 0.40 };
+const stateMultiplier = { neuf:1, bon:0.85, moyen:0.65, abime:0.40 };
 const desiredPrices = {
-  iphone13: 220000, iphone14: 310000, iphone14pro: 370000,
-  iphone15: 360000, iphone15pro: 400000, iphone15promax: 430000,
-  iphone16: 380000, iphone16pro: 450000, iphone16promax: 490000,
-  iphone17: 480000, iphone17pro: 560000,
-  s24: 480000, s25: 520000,
-  huawei: 460000, infinix: 220000, tecno: 240000
+  iphone13:220000, iphone14:310000, iphone14pro:370000,
+  iphone15:360000, iphone15pro:400000, iphone15promax:430000,
+  iphone16:380000, iphone16pro:450000, iphone16promax:490000,
+  iphone17:480000, iphone17pro:560000,
+  s24:480000, s25:520000,
+  huawei:460000, infinix:220000, tecno:240000
 };
 
-// ─── CART STATE ────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
+// ─── CART STATE ────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
 let cart = [];
 let activeCategory = 'all';
 
-// ─── FORMAT ────────────────────────────────────────────────────────────────
-function fmt(n) {
-  return n.toLocaleString('fr-FR') + ' FCFA';
+function fmt(n) { return n.toLocaleString('fr-FR') + ' FCFA'; }
+
+// ─── RENDER PRODUCTS ───────────────────────────────────────────────────
+function getCatLabel(cat) {
+  const labels = { all:'Tous', smartphone:'Smartphone', gaming:'Gaming', ordinateur:'Ordinateur', accessoire:'Accessoire', audio:'Audio', tablette:'Tablette', montre:'Montre' };
+  return labels[cat] || cat;
 }
 
-// ─── RENDER PRODUCTS ───────────────────────────────────────────────────────
 function renderProducts(list) {
   const grid = document.getElementById('productsGrid');
   if (!list.length) {
     grid.innerHTML = '<div class="no-results">Aucun produit trouvé pour votre recherche.</div>';
     return;
   }
-  grid.innerHTML = list.map((p, i) => `
+  grid.innerHTML = list.map(p => `
     <div class="product-card ${p.featured ? 'featured' : ''}" data-id="${p.id}">
       <div class="product-img-wrap">
         ${p.badge ? `<div class="product-badge ${p.badgeType}">${p.badge}</div>` : ''}
@@ -1349,7 +1178,7 @@ function renderProducts(list) {
         <div class="product-variant">${p.variant}</div>
         <div class="product-footer">
           <div class="product-price">${p.price.toLocaleString('fr-FR')} <small>${p.priceLabel}</small></div>
-          <div style="flex:1; display:flex; justify-content:flex-end; max-width:180px;">
+          <div style="flex:1;display:flex;justify-content:flex-end;max-width:180px;">
             <button class="add-cart-btn" onclick="addToCartAndNotify(${p.id})">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M16 10a4 4 0 01-8 0"/></svg>
               Ajouter au panier
@@ -1361,18 +1190,7 @@ function renderProducts(list) {
   `).join('');
 }
 
-function getCatLabel(cat) {
-  const labels = {
-    all: 'Tous',
-    smartphone: 'Smartphone',
-    gaming: 'Gaming',
-    ordinateur: 'Ordinateur',
-    accessoire: 'Accessoire'
-  };
-  return labels[cat] || cat;
-}
-
-// ─── FILTER ───────────────────────────────────────────────────────────────
+// ─── FILTER ────────────────────────────────────────────────────────────
 function filterCategory(cat) {
   activeCategory = cat;
   document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
@@ -1384,32 +1202,26 @@ function applyFilters() {
   const q = document.getElementById('searchInput').value.toLowerCase().trim();
   let filtered = products;
   if (activeCategory !== 'all') filtered = filtered.filter(p => p.category === activeCategory);
-  if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.variant.toLowerCase().includes(q) || getCatLabel(p.category).toLowerCase().includes(q));
+  if (q) filtered = filtered.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.variant.toLowerCase().includes(q) ||
+    getCatLabel(p.category).toLowerCase().includes(q)
+  );
   renderProducts(filtered);
 }
 
-// ─── SEARCH ───────────────────────────────────────────────────────────────
-document.getElementById('searchInput').addEventListener('input', () => {
-  applyFilters();
-});
+document.getElementById('searchInput').addEventListener('input', applyFilters);
 
-// ─── CART ──────────────────────────────────────────────────────────────────
+// ─── CART ──────────────────────────────────────────────────────────────
 function addToCartAndNotify(id) {
   const product = products.find(p => p.id === id);
   if (!product) return;
-  
   const existing = cart.find(i => i.id === id);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
-  
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty:1 });
   saveCart();
   renderCart();
   showToast(`Produit ajouté : ${product.name} ✓`);
-  // Note: On n'ouvre pas WhatsApp immédiatement ici pour permettre le multi-achat, 
-  // c'est plus ergonomique pour un site "Luxe".
 }
 
 function saveCart() { localStorage.setItem('sb_cart_v2', JSON.stringify(cart)); }
@@ -1417,8 +1229,7 @@ function loadCart() { cart = JSON.parse(localStorage.getItem('sb_cart_v2')) || [
 
 function removeFromCart(id) {
   cart = cart.filter(i => i.id !== id);
-  saveCart();
-  renderCart();
+  saveCart(); renderCart();
 }
 
 function changeQty(id, delta) {
@@ -1431,28 +1242,22 @@ function changeQty(id, delta) {
 
 function clearCart() {
   if (!confirm('Vider tout le panier ?')) return;
-  cart = [];
-  saveCart();
-  renderCart();
+  cart = []; saveCart(); renderCart();
 }
 
 function renderCart() {
-  const count = cart.reduce((a, i) => a + i.qty, 0);
-  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  const count = cart.reduce((a,i) => a + i.qty, 0);
+  const total = cart.reduce((a,i) => a + i.price * i.qty, 0);
   document.getElementById('cartCount').textContent = count;
-
   const itemsEl = document.getElementById('cartItems');
   const footerEl = document.getElementById('cartFooter');
-
   if (!cart.length) {
     itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Votre panier est vide</p><p style="font-size:13px;color:var(--gris-text);">Ajoutez des produits depuis le catalogue</p></div>';
     footerEl.style.display = 'none';
     return;
   }
-
   footerEl.style.display = 'block';
   document.getElementById('cartTotal').textContent = fmt(total);
-
   itemsEl.innerHTML = cart.map(item => `
     <div class="cart-item">
       <img class="cart-item-img" src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/64x64?text=Produit'">
@@ -1461,9 +1266,9 @@ function renderCart() {
         <div class="cart-item-variant">${item.variant}</div>
         <div class="cart-item-price">${(item.price * item.qty).toLocaleString('fr-FR')} FCFA</div>
         <div class="cart-qty">
-          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
           <span class="qty-val">${item.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
         </div>
       </div>
       <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
@@ -1481,36 +1286,27 @@ function toggleCart() {
 }
 
 function checkoutWhatsApp() {
-  const WHATSAPP_PHONE = '229XXXXXXXXXX'; // Placeholder : Insérez votre numéro ici
   if (!cart.length) return;
-  
-  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
-  let message = `Bonjour Succès Business ! 👋\n\nJe souhaite commander les articles suivants :\n\n`;
-  
+  const total = cart.reduce((a,i) => a + i.price * i.qty, 0);
+  let message = `Bonjour Succès Business ! 👋\n\nJe souhaite commander :\n\n`;
   cart.forEach(item => {
-    message += `• *${item.name}* (${item.qty}x)\n`;
-    message += `  _${item.variant}_\n`;
-    message += `  Sous-total : ${(item.price * item.qty).toLocaleString('fr-FR')} FCFA\n\n`;
+    message += `• *${item.name}* (${item.qty}x)\n  _${item.variant}_\n  Sous-total : ${(item.price * item.qty).toLocaleString('fr-FR')} FCFA\n\n`;
   });
-  
-  message += `💰 *TOTAL DE LA COMMANDE : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci de me confirmer la disponibilité et les délais de livraison.`;
-  window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
+  message += `💰 *TOTAL : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci de confirmer la disponibilité.`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
 }
 
-// ─── MOBILE MENU ───────────────────────────────────────────────────────────
+// ─── MOBILE MENU ───────────────────────────────────────────────────────
 function toggleMenu() {
-  const burger = document.getElementById('burger');
-  const menu = document.getElementById('mobileMenu');
-  burger.classList.toggle('open');
-  menu.classList.toggle('open');
+  document.getElementById('burger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
-
 function closeMenu() {
   document.getElementById('burger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
 }
 
-// ─── TOAST ─────────────────────────────────────────────────────────────────
+// ─── TOAST ─────────────────────────────────────────────────────────────
 let toastTimeout;
 function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -1520,73 +1316,55 @@ function showToast(msg) {
   toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-// ─── TROC ──────────────────────────────────────────────────────────────────
+// ─── TROC ──────────────────────────────────────────────────────────────
 function updateEstimate() {
   const model = document.getElementById('currentModel').value;
   const state = document.getElementById('deviceState').value;
   const estDiv = document.getElementById('trocEstimate');
-
   if (!model || !state) { estDiv.style.display = 'none'; return; }
-
   const base = trocValues[model] || 80000;
   const mult = stateMultiplier[state] || 0.5;
   const reprise = Math.round(base * mult);
-
   document.getElementById('estimateVal').textContent = fmt(reprise);
   estDiv.style.display = 'flex';
-
   const desired = document.getElementById('desiredModel').value;
   if (desired && desiredPrices[desired]) {
-    const complement = Math.max(0, desiredPrices[desired] - reprise);
-    document.getElementById('complementVal').textContent = fmt(complement);
+    document.getElementById('complementVal').textContent = fmt(Math.max(0, desiredPrices[desired] - reprise));
   } else {
     document.getElementById('complementVal').textContent = '—';
   }
 }
 
 function submitTroc() {
-  const model = document.getElementById('currentModel').value;
-  const state = document.getElementById('deviceState').value;
+  const model   = document.getElementById('currentModel').value;
+  const state   = document.getElementById('deviceState').value;
   const desired = document.getElementById('desiredModel').value;
-  const name = document.getElementById('trocName').value;
-
-  const modelOptions = document.getElementById('currentModel');
-  const stateOptions = document.getElementById('deviceState');
+  const name    = document.getElementById('trocName').value;
+  const modelOptions   = document.getElementById('currentModel');
+  const stateOptions   = document.getElementById('deviceState');
   const desiredOptions = document.getElementById('desiredModel');
-
-  const modelLabel = modelOptions.options[modelOptions.selectedIndex]?.text || model;
-  const stateLabel = stateOptions.options[stateOptions.selectedIndex]?.text || state;
+  const modelLabel   = modelOptions.options[modelOptions.selectedIndex]?.text || model;
+  const stateLabel   = stateOptions.options[stateOptions.selectedIndex]?.text || state;
   const desiredLabel = desiredOptions.options[desiredOptions.selectedIndex]?.text || desired;
-
-  if (!model || !state || !desired) {
-    showToast('⚠️ Veuillez remplir tous les champs');
-    return;
-  }
-
+  if (!model || !state || !desired) { showToast('⚠️ Veuillez remplir tous les champs'); return; }
   let msg = `Bonjour Succès Business ! 👋\n\nJe souhaite faire un *TROC* :\n\n`;
   if (name) msg += `👤 Mon nom : ${name}\n`;
-  msg += `📱 Mon appareil actuel : *${modelLabel}*\n`;
-  msg += `📊 État : ${stateLabel}\n`;
-  msg += `✨ Je veux : *${desiredLabel}*\n\n`;
-
-  const base = trocValues[model] || 80000;
-  const mult = stateMultiplier[state] || 0.5;
+  msg += `📱 Mon appareil actuel : *${modelLabel}*\n📊 État : ${stateLabel}\n✨ Je veux : *${desiredLabel}*\n\n`;
+  const base   = trocValues[model] || 80000;
+  const mult   = stateMultiplier[state] || 0.5;
   const reprise = Math.round(base * mult);
   msg += `💰 Estimation reprise : ${fmt(reprise)}\n`;
-
   if (desired && desiredPrices[desired]) {
-    const complement = Math.max(0, desiredPrices[desired] - reprise);
-    msg += `➕ Complément estimé : ${fmt(complement)}\n`;
+    msg += `➕ Complément estimé : ${fmt(Math.max(0, desiredPrices[desired] - reprise))}\n`;
   }
   msg += `\nMerci de confirmer et planifier l'échange.`;
-
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
-// ─── IPHONE MODELS ─────────────────────────────────────────────────────────
+// ─── IPHONE MODELS ─────────────────────────────────────────────────────
 function renderIphoneModels() {
   const container = document.getElementById('iphoneModels');
-  container.innerHTML = iphoneModels.map(m => `
+  container.innerHTML = iphoneModelsList.map(m => `
     <div style="background:var(--glass-bg);border:0.5px solid var(--glass-border);border-radius:12px;padding:12px 16px;text-align:center;cursor:pointer;transition:all 0.2s;"
       onmouseover="this.style.borderColor='var(--rouge)';this.style.background='rgba(227,6,19,0.08)'"
       onmouseout="this.style.borderColor='var(--glass-border)';this.style.background='var(--glass-bg)'">
@@ -1597,240 +1375,156 @@ function renderIphoneModels() {
   `).join('');
 }
 
-// ─── HEADER SCROLL ─────────────────────────────────────────────────────────
+// ─── HEADER SCROLL ─────────────────────────────────────────────────────
 window.addEventListener('scroll', () => {
-  const header = document.getElementById('header');
-  if (window.scrollY > 20) {
-    header.style.borderBottomColor = 'rgba(255,255,255,0.1)';
-  } else {
-    header.style.borderBottomColor = 'var(--glass-border)';
-  }
+  document.getElementById('header').style.borderBottomColor =
+    window.scrollY > 20 ? 'rgba(255,255,255,0.1)' : 'var(--glass-border)';
 });
 
-// ─── INIT ──────────────────────────────────────────────────────────────────
-renderProducts(products);
-loadCart();
-renderIphoneModels();
-
-// (L'observer d'animations est maintenant géré dans initSequence,
-//  après le préchargement complet des frames)
-
-// ═══════════════════════════════════════════════════════════════════════════
-// ─── EXPERIENCE 3D — IMAGE SEQUENCE SCROLL  (version production-ready) ─────
-// ═══════════════════════════════════════════════════════════════════════════
-
-// ① ENREGISTREMENT OBLIGATOIRE — sans ça, ScrollTrigger est muet
+// ═══════════════════════════════════════════════════════════════════════
+// ─── ANIMATION 3D — IMAGE SEQUENCE SCROLL ──────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
 gsap.registerPlugin(ScrollTrigger);
 
-// ── CONFIG ──────────────────────────────────────────────────────────────────
-const SEQ = {
-  frameCount : 147,
-  path : i => `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`,
-  srcW : 1280,
-  srcH : 720,
-  scrollLength : 2500,
-};
+// ── CONFIG ──────────────────────────────────────────────────────────────
+const FRAME_COUNT   = 147;                // nombre total de frames
+const SCROLL_LENGTH = 2500;              // hauteur de scroll pour l'animation (px)
+const FRAME_PATH    = i =>               // chemin vers chaque frame
+  `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`;
 
-// ── CANVAS SETUP ────────────────────────────────────────────────────────────
+// ── ÉTAT INTERNE ────────────────────────────────────────────────────────
 const canvas  = document.getElementById('iphone-canvas');
 const ctx     = canvas.getContext('2d');
-const state   = { frame: 0 };
-const images  = [];
-// ── CONFIG ET ÉTAT ──────────────────────────────────────────────────────────
-const frameCount = 100; 
-const images = [];
-let imagesLoaded = 0;
-const state = { frame: 0 };
+const images  = new Array(FRAME_COUNT); // tableau des objets Image
+const seqState = { frame: 0 };          // objet animé par GSAP
+let   loadedCount = 0;                   // compteur de frames chargées
 
-/**
- * CORRECTION BUG 1 & 2 — Resize Canvas via Wrapper
- * On synchronise les dimensions internes du canvas sur le wrapper réel.
- */
+// ── DIMENSIONNEMENT DU CANVAS ───────────────────────────────────────────
+// Synchronise les px internes du canvas sur le wrapper CSS réel.
 function resizeCanvas() {
   const wrapper = document.querySelector('.hero-3d-wrapper');
   if (!wrapper || wrapper.clientWidth === 0) return false;
-  
   canvas.width  = wrapper.clientWidth;
   canvas.height = wrapper.clientHeight;
   return true;
 }
-// ── CHARGEMENT DES IMAGES ───────────────────────────────────────────────────
-function preloadImages() {
-  console.log("🚀 Lancement du chargement...");
-  for (let i = 0; i < frameCount; i++) {
-    const img = new Image();
-    const frameIndex = (i + 1).toString().padStart(4, '0');
-    // CHEMIN ABSOLU : Garanti sans 404 si le dossier assets est à la racine
-    img.src = `/assets/frames/frame_${frameIndex}.webp`; 
-    
-    img.onload = () => {
-      imagesLoaded++;
-      // Mise à jour visuelle de la barre de chargement
-      const pct = Math.round((imagesLoaded / frameCount) * 100);
-      const loaderBar = document.getElementById('loaderBar');
-      if (loaderBar) loaderBar.style.width = pct + '%';
 
-function setupCanvasSize() {
-  const wrapper = document.querySelector('.hero-3d-wrapper');
-  if (wrapper && wrapper.clientWidth > 0) {
-    canvas.width = wrapper.clientWidth;
-    canvas.height = wrapper.clientHeight;
-    console.log("📏 Canvas redimensionné :", canvas.width, "x", canvas.height);
-    render(); // Premier rendu forcé
-  } else {
-    requestAnimationFrame(setupCanvasSize); // Attend le calcul CSS
-      if (imagesLoaded === frameCount) {
-        console.log("✅ TOUTES les frames sont chargées.");
-        initAnimation();
-      }
-    };
-    img.onerror = () => console.error("❌ Erreur 404 sur :", img.src);
-    images[i] = img;
-  }
-}
-
-// ── RENDER ──────────────────────────────────────────────────────────────────
-function render() {
-  const idx = Math.max(0, Math.min(SEQ.frameCount - 1, Math.round(state.frame)));
-  const canvas = document.getElementById("iphone-canvas");
-  const ctx = canvas.getContext("2d");
-  const idx = Math.max(0, Math.min(frameCount - 1, Math.round(state.frame)));
+// ── RENDU D'UNE FRAME ──────────────────────────────────────────────────
+function renderFrame() {
+  const idx = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(seqState.frame)));
   const img = images[idx];
-  
   if (!img || !img.complete || img.naturalWidth === 0) return;
-  
+
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  
+
+  // Hotspot : visible entre la frame 65 et 80
   const hotspot = document.getElementById('hotspot-camera');
   if (hotspot) {
     hotspot.style.display = (idx > 65 && idx < 80) ? 'block' : 'none';
   }
 }
 
-// ── PRÉCHARGEMENT STRICT ────────────────────────────────────────────────────
+// ── PRÉCHARGEMENT DES FRAMES ────────────────────────────────────────────
 function preloadImages() {
-  for (let i = 0; i < SEQ.frameCount; i++) {
+  for (let i = 0; i < FRAME_COUNT; i++) {
     const img = new Image();
     img.onload = () => {
-      imagesLoaded++;
-      console.log(`✅ Frame chargée : ${i + 1}/${SEQ.frameCount}`);
-      const pct = Math.round((imagesLoaded / SEQ.frameCount) * 100);
-      const loaderBar = document.getElementById('loaderBar');
-      if (loaderBar) loaderBar.style.width = pct + '%';
-      if (imagesLoaded === SEQ.frameCount) {
-        console.log("🚀 Toutes les images sont prêtes. Lancement de la séquence.");
-        initSequence();
-      }
+      loadedCount++;
+      // Mise à jour de la barre de progression
+      const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
+      const bar = document.getElementById('loaderBar');
+      if (bar) bar.style.width = pct + '%';
+      // Quand toutes les frames sont prêtes, démarrer
+      if (loadedCount === FRAME_COUNT) initAnimation();
     };
     img.onerror = () => {
-      console.error(`❌ Erreur de chargement sur la frame ${i + 1} : ./assets/frames/frame-${String(i+1).padStart(4, '0')}.webp`);
-      imagesLoaded++;
-      if (imagesLoaded === SEQ.frameCount) initSequence();
+      // On comptabilise quand même les erreurs pour ne pas bloquer
+      loadedCount++;
+      if (loadedCount === FRAME_COUNT) initAnimation();
     };
-    const path = `assets/frames/frame-${String(i + 1).padStart(4, '0')}.webp`;
-    console.log('Chargement:', path);
-    img.src = path;
+    img.src = FRAME_PATH(i);
     images[i] = img;
   }
 }
 
-// ── INITIALISATION GSAP (après préchargement complet) ───────────────────────
-function initSequence() {
-// ── INITIALISATION DE L'ANIMATION (GSAP) ────────────────────────────────────
+// ── INITIALISATION GSAP ────────────────────────────────────────────────
+// Appelée uniquement une fois toutes les frames chargées.
 function initAnimation() {
-  const canvas = document.getElementById("iphone-canvas");
   const wrapper = document.querySelector('.hero-3d-wrapper');
   if (!wrapper) return;
 
-  // Sécurité : Ne pas lancer si le wrapper n'est pas encore dimensionné
+  // Si le wrapper n'a pas encore de taille (CSS pas calculé), on attend
   if (wrapper.clientWidth === 0) {
-    const startObserver = new ResizeObserver(() => {
-      if (wrapper.clientWidth > 0) {
-        startObserver.disconnect();
-        initSequence();
-      }
+    const ro = new ResizeObserver(() => {
+      if (wrapper.clientWidth > 0) { ro.disconnect(); initAnimation(); }
     });
-    startObserver.observe(wrapper);
+    ro.observe(wrapper);
     return;
   }
 
-  
   // Masquer le preloader
   const preloader = document.getElementById('preloader');
   if (preloader) {
     preloader.classList.add('hidden');
-    preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+    preloader.addEventListener('transitionend', () => preloader.remove(), { once:true });
   }
 
-  // Forçage du style et des dimensions
-  canvas.style.zIndex = '10';
-  canvas.style.position = 'relative';
-  function setCanvasSize() {
-    canvas.width = wrapper.clientWidth;
-    canvas.height = wrapper.clientHeight;
-    render();
-  }
-  
-  setupCanvasSize();
-  window.addEventListener('resize', setCanvasSize);
-  setCanvasSize();
+  // Dimensionner le canvas une première fois
+  resizeCanvas();
+  renderFrame();
 
-  // Setup du ResizeObserver pour les changements de taille ultérieurs
-  const ro = new ResizeObserver(() => {
-    if (resizeCanvas()) {
-      render();
-      ScrollTrigger.refresh();
-    }
+  // Redimensionner le canvas si la fenêtre change de taille
+  const resizeObs = new ResizeObserver(() => {
+    if (resizeCanvas()) { renderFrame(); ScrollTrigger.refresh(); }
   });
-  ro.observe(wrapper);
+  resizeObs.observe(wrapper);
+  window.addEventListener('resize', () => { resizeCanvas(); renderFrame(); });
 
-  // GSAP ScrollTrigger
-  gsap.to(state, {
-    frame   : SEQ.frameCount - 1,
-    frame   : frameCount - 1,
-    ease    : 'none',
-    onUpdate: render,
+  // ── ScrollTrigger : anime seqState.frame de 0 à FRAME_COUNT-1 ──────
+  gsap.to(seqState, {
+    frame: FRAME_COUNT - 1,
+    ease: 'none',
+    onUpdate: renderFrame,
     scrollTrigger: {
       trigger : '.hero',
       start   : 'top top',
-      end     : '+=' + SEQ.scrollLength,
-      end     : '+=2500',
+      end     : '+=' + SCROLL_LENGTH,
       scrub   : 0.8,
       pin     : true,
-      snap    : { snapTo: 1 / (SEQ.frameCount - 1), duration: 0.05 },
       markers : false,
-      snap    : { snapTo: 1 / (frameCount - 1), duration: 0.05 },
+      snap    : { snapTo: 1 / (FRAME_COUNT - 1), duration: 0.05 },
     },
   });
 
-    // 4. Parallaxe texte hero
-    gsap.to(['.hero h1', '.hero-sub', '.hero-badge'], {
-      y      : -120,
-      opacity: 0,
-      ease   : 'none',
-      scrollTrigger: {
-        trigger : '.hero',
-        start   : 'top top',
-        end     : '+=1000',
-        scrub   : true,
-      },
-    });
+  // ── Parallaxe du texte hero ──────────────────────────────────────────
+  gsap.to(['.hero h1', '.hero-sub', '.hero-badge'], {
+    y: -120, opacity: 0, ease: 'none',
+    scrollTrigger: {
+      trigger : '.hero',
+      start   : 'top top',
+      end     : '+=1000',
+      scrub   : true,
+    },
+  });
 
+  // ── Tilt gyroscopique (mobile) ───────────────────────────────────────
   if (window.DeviceOrientationEvent) {
-    window.addEventListener('deviceorientation', (e) => {
+    window.addEventListener('deviceorientation', e => {
       const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
-      gsap.to(canvas, { duration : 0.8, x: gamma * 0.5, ease: 'power2.out' });
-    }, { passive: true });
+      gsap.to(canvas, { duration:0.8, x: gamma * 0.5, ease:'power2.out' });
+    }, { passive:true });
   }
 
+  // ── Hotspot interactif ───────────────────────────────────────────────
   const hotspot = document.getElementById('hotspot-camera');
   if (hotspot) {
     hotspot.style.pointerEvents = 'auto';
     hotspot.onclick = () => showToast('📸 Objectif ProRes 48 Mpx — Ultra-précision');
   }
 
-  const observer = new IntersectionObserver((entries) => {
+  // ── Animations d'apparition au scroll (IntersectionObserver) ────────
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
@@ -1845,81 +1539,13 @@ function initAnimation() {
   });
 }
 
-// ── LANCEMENT ───────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
+// ─── LANCEMENT ─────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════
 renderProducts(products);
 loadCart();
 renderIphoneModels();
-preloadImages();
-</script>
-</body>
-</html>ientationEv  t) {
-    window.ad EventListener('deviceorientation', ( ) => {
-      const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
-      gsap.to(canvas, { du ation : 0.8, x: gamma * 0.5, ease: 'power2.out' });
-    }, { passive: true });
-  }
-
-  const hotspot = document.getElementById('hotspot-camera');
-  if (hotspot) {
-    hotspot.style.pointerEvents = 'auto';
-    hotspot.onclick = () => showToast('📸 Objectif  roRes 48 Mpx — Ultra-précision');
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { scrub   : true,
-      if (entry.isInte secting) {
-        entry.target.styl .a imation = 'fa eSlideUp 0.6s ease both';
-        observer.unobserve( nt y.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.service-card, .review-card, .stat-item').forEach(el => {
-    el.style.opacity = '0';
-    observer.observe(el);
-  });
-}
-
-// ── LANCEMENT ───────────────────────────────────────────────────────────────,
-    });
-
-  if (window.Deels();
-prvioadImageceOr
-</script>
-</body>
-</html>ientationEvent) {
-    window.addEventListener('deviceorientation', (e) => {
-      const gamma = Math.min(Math.max(e.gamma || 0, -20), 20);
-      gsap.to(canvas, { duration : 0.8, x: gamma * 0.5, ease: 'power2.out' });
-    }, { passive: true });
-  }
-
-  const hotspot = document.getElementById('hotspot-camera');
-  if (hotspot) {
-    hotspot.style.pointerEvents = 'auto';
-    hotspot.onclick = () => showToast('📸 Objectif ProRes 48 Mpx — Ultra-précision');
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.service-card, .review-card, .stat-item').forEach(el => {
-    el.style.opacity = '0';
-    observer.observe(el);
-  });
-}
-
-// ── LANCEMENT ───────────────────────────────────────────────────────────────
-renderProducts(products);
-loadCart();
-renderIphoneModels();
-preloadImages();
+preloadImages(); // Lance le préchargement → puis initAnimation()
 </script>
 </body>
 </html>
